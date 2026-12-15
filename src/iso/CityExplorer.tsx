@@ -150,6 +150,7 @@ export function CityExplorer({ onOpenInDemo }: { onOpenInDemo: (id: number) => v
             <span className="stat-eyebrow"><i className="dot dot--opp" />Oportunidad</span>
             <b className="stat-num"><CountUp value={NO_CLIENTES.length} /></b>
             <span className="stat-text">comercios de la zona todavía no te compran</span>
+            <span className="stat-demo">Ejemplo con datos inventados</span>
           </div>
           <div className="stat-card stat-card--small">
             <b className="stat-num-sm"><CountUp value={ALTAS} duration={0.8} /></b>

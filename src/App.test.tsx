@@ -7,10 +7,11 @@ import { NO_CLIENTES } from "./data/demo";
 describe("landing", () => {
   it("muestra el título aprobado, los dos llamados a la acción y la cifra de oportunidad", () => {
     render(<App />);
-    expect(screen.getByRole("heading", { level: 1, name: "Los comercios de tu zona, a la vista" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Cada comercio de tu zona, a la vista" })).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /Quiero el mapa de mi zona/ }).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("link", { name: "Probar la demo" }).length).toBeGreaterThan(0);
     expect(screen.getByText("comercios de la zona todavía no te compran")).toBeInTheDocument();
+    expect(screen.getByText("Ejemplo con datos inventados")).toBeInTheDocument();
   });
 
   it("mantiene los anclajes de la landing original", () => {

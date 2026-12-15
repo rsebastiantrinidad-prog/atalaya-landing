@@ -29,6 +29,7 @@ npm run dev
 
 - **Vite + React 19 + TypeScript.**
 - **Motion** (motion.dev) para las animaciones. `MotionConfig reducedMotion="user"`: si la persona pidió menos movimiento en su sistema, no hay desplazamientos ni escalas, solo fundidos.
+- El hero muestra propuesta y barrio juntos en escritorio; en móvil prioriza titular y CTA antes de la escena, con las cifras de ejemplo visibles e identificadas.
 - **Manrope** (títulos y cifras) y **DM Sans** (texto e interfaz), servidas desde el propio sitio con @fontsource, sin CDN.
 - **El barrio** (`src/iso/`) es SVG propio en proyección isométrica, sin librerías de mapas:
   - `city.ts`: manzanas, locales, calles y en qué local está cada comercio.
