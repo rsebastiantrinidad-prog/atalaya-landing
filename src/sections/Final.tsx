@@ -1,5 +1,5 @@
 import { Icon, Reveal } from "../ui";
-import { Logo } from "./Nav";
+import { Marca } from "../brand";
 
 export function Final() {
   return (
@@ -22,7 +22,7 @@ export function Final() {
 
 const FOOTER_NAV: [string, [string, string][]][] = [
   ["Producto", [["#problema", "Qué resuelve"], ["#fuertes", "Qué cambia"], ["#para-quien", "Para quién"]]],
-  ["Demo", [["#demo", "Probar la demo"], ["#lunes", "Un lunes con el radar"]]],
+  ["Demo", [["#demo", "Probar la demo"], ["#lunes", "Un lunes con Atalaya"]]],
   ["Empezar", [["#empezar", "Cómo empezamos"], ["#preguntas", "Preguntas frecuentes"]]],
 ];
 
@@ -32,7 +32,7 @@ export function Footer() {
       <div className="wrap">
         <div className="footer-top">
           <div className="footer-about">
-            <a className="footer-brand" href="#inicio" aria-label="Radar de Leads, volver al inicio"><Logo size={34} /><span>Radar de Leads</span></a>
+            <a className="footer-brand" href="#inicio" aria-label="Atalaya, volver al inicio"><Marca size={64} descriptor /></a>
             <p>Tu lista de clientes cruzada con el mapa del rubro en tu zona: quién te compra, quién todavía no y a quién visitar primero.</p>
           </div>
           <nav className="footer-nav" aria-label="Pie de página">
@@ -47,7 +47,7 @@ export function Footer() {
           </nav>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Radar de Leads · Córdoba, Argentina</span>
+          <span>© {new Date().getFullYear()} Atalaya · Córdoba, Argentina</span>
           <span>La demo usa datos inventados.</span>
           <a className="footer-top-link" href="#inicio">Volver arriba<span aria-hidden="true">↑</span></a>
         </div>

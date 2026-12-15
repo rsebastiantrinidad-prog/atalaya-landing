@@ -1,6 +1,6 @@
-# Radar de Leads · landing
+# Atalaya · landing
 
-Landing de Radar de Leads, dirección visual B "Barrio con vida". Incluye:
+Landing de Atalaya, inteligencia comercial territorial (antes "Radar de Leads"). Dirección visual "Barrio con vida", alineada con Brand Origin 1.1. Incluye:
 
 - un barrio isométrico que se puede explorar con zoom;
 - la demo de Distribuidora Ferromax (datos inventados), con 5 pestañas.
@@ -30,7 +30,8 @@ npm run dev
 - **Vite + React 19 + TypeScript.**
 - **Motion** (motion.dev) para las animaciones. `MotionConfig reducedMotion="user"`: si la persona pidió menos movimiento en su sistema, no hay desplazamientos ni escalas, solo fundidos.
 - El hero muestra propuesta y barrio juntos en escritorio; en móvil prioriza titular y CTA antes de la escena, con las cifras de ejemplo visibles e identificadas.
-- **Manrope** (títulos y cifras) y **DM Sans** (texto e interfaz), servidas desde el propio sitio con @fontsource, sin CDN.
+- **DM Sans** (títulos, cifras y logotipo) y **Source Sans 3** (texto e interfaz), servidas desde el propio sitio con @fontsource, sin CDN.
+- **Marca:** el logo (isotipo, microisotipo y logotipo) está dibujado en SVG en `src/brand.tsx`; el favicon es `public/favicon.svg`.
 - **El barrio** (`src/iso/`) es SVG propio en proyección isométrica, sin librerías de mapas:
   - `city.ts`: manzanas, locales, calles y en qué local está cada comercio.
   - `IsoScene.tsx`: el dibujo.

@@ -1,4 +1,4 @@
-import "@fontsource-variable/manrope";
+import "@fontsource-variable/source-sans-3";
 import "@fontsource-variable/dm-sans";
 import "./styles/base.css";
 import "./styles/iso.css";

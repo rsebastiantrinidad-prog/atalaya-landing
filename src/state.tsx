@@ -32,7 +32,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const addToBoard = useCallback((id: number) => {
-    setBoard((b) => (b.some((x) => x.id === id) ? b : [...b, { id, col: 0, note: "Agregado desde el radar", late: false }]));
+    setBoard((b) => (b.some((x) => x.id === id) ? b : [...b, { id, col: 0, note: "Agregado desde el mapa", late: false }]));
   }, []);
 
   const moveCard = useCallback((id: number, delta: -1 | 1) => {

@@ -13,11 +13,11 @@ const NEXT: [string, string][] = [
 ];
 
 const FAQ: [string, string][] = [
-  ["¿De dónde salen los comercios del mapa?", "De Google Maps: los comercios que figuran ahí, con nombre, rubro, ubicación, teléfono, reseñas y presencia en la web. Un comercio que no está cargado en Maps no aparece en el radar. Tus datos de clientes los aportás vos."],
+  ["¿De dónde salen los comercios del mapa?", "De Google Maps: los comercios que figuran ahí, con nombre, rubro, ubicación, teléfono, reseñas y presencia en la web. Un comercio que no está cargado en Maps no aparece en Atalaya. Tus datos de clientes los aportás vos."],
   ["¿Qué pasa con mi lista de clientes?", "Se usa solo para cruzarla con el mapa de tu zona, con tu autorización por escrito. No se comparte ni se mezcla con la de otras empresas."],
-  ["¿Cómo sabe el radar que un comercio abrió o cerró?", "No lo sabe: compara qué comercios figuran en Google Maps entre un relevamiento y otro. Un comercio que aparece suele ser nuevo, pero puede ser uno que recién se registró. Uno que desaparece puede haber cerrado, haberse mudado o cambiado de nombre: por eso te lo marcamos para que lo confirmes."],
-  ["¿Qué pasa si un cliente mío no aparece en el mapa?", "El radar te lo dice. Ese porcentaje de cobertura es parte del resultado: muestra qué tan bien está cargado tu rubro en tu zona."],
-  ["¿Reemplaza a mi CRM?", "No hace falta. El radar se ocupa de encontrar y ordenar comercios y del seguimiento de prospectos. Si ya tenés un CRM, la lista de clientes sale de ahí."],
+  ["¿Cómo sabe Atalaya que un comercio abrió o cerró?", "No lo sabe: compara qué comercios figuran en Google Maps entre un relevamiento y otro. Un comercio que aparece suele ser nuevo, pero puede ser uno que recién se registró. Uno que desaparece puede haber cerrado, haberse mudado o cambiado de nombre: por eso te lo marcamos para que lo confirmes."],
+  ["¿Qué pasa si un cliente mío no aparece en el mapa?", "Atalaya te lo dice. Ese porcentaje de cobertura es parte del resultado: muestra qué tan bien está cargado tu rubro en tu zona."],
+  ["¿Reemplaza a mi CRM?", "No hace falta. Atalaya se ocupa de encontrar y ordenar comercios y del seguimiento de prospectos. Si ya tenés un CRM, la lista de clientes sale de ahí."],
 ];
 
 export function Start() {
@@ -27,7 +27,7 @@ export function Start() {
         <Reveal className="section-head">
           <span className="eyebrow">Cómo empezamos</span>
           <h2 id="empezar-title">Empezamos con el mapa de una zona</h2>
-          <p className="lead">Sin instalar nada y sin cargar datos a mano. Nosotros corremos el radar y te devolvemos el resultado.</p>
+          <p className="lead">Sin instalar nada y sin cargar datos a mano. Nosotros armamos el mapa y te devolvemos el resultado.</p>
         </Reveal>
         <ol className="steps">
           {STEPS.map(([t, p], i) => (

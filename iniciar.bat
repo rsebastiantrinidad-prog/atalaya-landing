@@ -1,5 +1,5 @@
 @echo off
-rem Abre la landing de Radar de Leads en http://localhost:5180
+rem Abre la landing de Atalaya en http://localhost:5180
 cd /d "%~dp0"
 if not exist node_modules (
   echo Instalando dependencias por primera vez...

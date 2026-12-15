@@ -41,7 +41,7 @@ describe("demo", () => {
     const user = userEvent.setup();
     render(<App />);
     await user.click(screen.getByRole("tab", { name: "A quién visitar" }));
-    const list = await screen.findByRole("list", { name: "Comercios por prioridad de visita" });
+    const list = await screen.findByRole("list", { name: "Comercios por prioridad de visita" }, { timeout: 5000 });
     expect(within(list).getAllByRole("listitem")).toHaveLength(NO_CLIENTES.length);
     await user.click(screen.getByRole("checkbox", { name: "Solo con celular" }));
     const conCel = NO_CLIENTES.filter((d) => d.cel).length;

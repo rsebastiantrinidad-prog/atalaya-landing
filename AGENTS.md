@@ -5,7 +5,7 @@ Si una regla cambia, se cambia **acá** y en el mismo commit que el código.
 
 ## Qué es este repo
 
-- Solo la **landing** de Radar de Leads: Vite + React 19 + TypeScript + Motion.
+- Solo la **landing** de Atalaya (antes "Radar de Leads"): Vite + React 19 + TypeScript + Motion.
 - No va acá código del producto (LocalProspectRadar) ni de la demo con Leaflet (demo-RadarLeadProspect). Son repos separados.
 - La landing se publica sola en GitHub Pages con cada push a `main`. **`main` siempre tiene que pasar tests y build.**
 
@@ -18,11 +18,23 @@ npm run build
 
 `npm run build` incluye `tsc --noEmit`. Si algo falla, no se sube.
 
+## Marca: Atalaya (Brand Origin 1.1)
+
+- El nombre es **Atalaya**, sin artículo: "Atalaya cruza tu lista", nunca "el Atalaya". No usar "Radar de Leads" ni "el radar".
+- Categoría: "inteligencia comercial territorial". Descriptor: "tu mapa de oportunidades comerciales".
+- Es una marca independiente: no depende de otra empresa ni de un canal de venta.
+- Evitar términos de vigilancia ("radar", "vigilar", "controlar", "rastrear", "espiar"). Atalaya observa para comprender, no para controlar.
+- Logo en `src/brand.tsx`:
+  - `Isotipo` (torre sobre manzana con comercio ámbar) y `Marca` (isotipo + "Atalaya") van en el menú y el pie;
+  - `Microisotipo` es el favicon (`public/favicon.svg`, mismo dibujo);
+  - la torre es el invariante: no deformar, recolorear ni agregarle almenas, ojos o miras.
+- La paleta de marca ya son los tokens de `base.css`.
+
 ## Reglas de texto (no negociables)
 
 - Español rioplatense, voseo ("tocá", "querés"). Frases cortas, sin jerga técnica para el cliente.
 - **No mencionar "Driven By People"** en ningún lugar de la landing, README ni metadatos, hasta nuevo aviso.
-- El radar no sabe si un comercio abrió o cerró. Para casos puntuales:
+- Atalaya no sabe si un comercio abrió o cerró. Para casos puntuales:
   - se dice "apareció en Google Maps" o "ya no figura en Google Maps";
   - no se dice "abrió", "cerró" ni "ya no aparece".
   - Solo los titulares generales pueden simplificar ("quién acaba de abrir").
@@ -54,7 +66,7 @@ npm run build
   - ámbar `--opportunity`: todavía no te compra (reservado: no usarlo para decorar);
   - gris `--inactive`: sin compras hace más de 60 días;
   - anillo punteado ámbar: nuevo en Google Maps.
-- **Fuentes:** Manrope para títulos y cifras, DM Sans para texto e interfaz. Se sirven locales (@fontsource), sin CDN.
+- **Fuentes:** DM Sans para títulos, cifras y logotipo; Source Sans 3 para texto e interfaz. Se sirven locales (@fontsource), sin CDN.
 - **Tema:** claro y con contraste WCAG AA.
 - **Tamaños mínimos:** áreas táctiles de al menos 44 px; botones principales de al menos 48 px.
 - **Movimiento:**

@@ -5,7 +5,7 @@ import { Reveal } from "../ui";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const DAY: [string, string][] = [
-  ["8:00", "El gerente abre el radar y ve que aparecieron tres ferreterías nuevas en Google Maps desde el mes pasado."],
+  ["8:00", "El gerente abre Atalaya y ve que aparecieron tres ferreterías nuevas en Google Maps desde el mes pasado."],
   ["8:15", "Cada vendedor recibe su lista del día, ordenada por prioridad y por cercanía."],
   ["10:30", "Carla abre la ficha de un comercio nuevo y manda el primer mensaje, ya escrito con lo que elogian sus clientes."],
   ["17:00", "El tablero avisa qué visitas quedaron sin respuesta, y nadie tiene que acordarse de memoria."],
@@ -25,7 +25,7 @@ export function Monday() {
       <div className="wrap">
         <Reveal className="section-head">
           <span className="eyebrow">Una semana de trabajo</span>
-          <h2 id="lunes-title">Un lunes con el radar</h2>
+          <h2 id="lunes-title">Un lunes con Atalaya</h2>
           <p className="lead">Así se imagina una semana de trabajo cuando el territorio está a la vista. Escena ilustrativa.</p>
         </Reveal>
 
@@ -45,8 +45,8 @@ export function Monday() {
 
         <Reveal className="cmp card">
           <table>
-            <caption className="sr-only">Cómo se trabaja hoy y cómo con el radar</caption>
-            <thead><tr><th scope="col">Hoy</th><th scope="col">Con el radar</th></tr></thead>
+            <caption className="sr-only">Cómo se trabaja hoy y cómo con Atalaya</caption>
+            <thead><tr><th scope="col">Hoy</th><th scope="col">Con Atalaya</th></tr></thead>
             <tbody>
               {CMP.map(([a, b]) => (
                 <tr key={a}><td>{a}</td><td><span className="cmp-check" aria-hidden="true">✓</span>{b}</td></tr>

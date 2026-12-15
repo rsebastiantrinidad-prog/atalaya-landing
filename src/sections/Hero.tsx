@@ -19,7 +19,7 @@ export function Hero() {
             </div>
             <div className="hero-side">
               <motion.p className="lead" {...up(0.14)}>
-                El Radar de Leads cruza tu lista de clientes con el mapa del rubro en tu zona. Ves quién te compra, quién todavía no y quién acaba de abrir, y tus vendedores salen cada mañana sabiendo a quién visitar primero.
+                Atalaya cruza tu lista de clientes con el mapa del rubro en tu zona. Ves quién te compra, quién todavía no y quién acaba de abrir, y tus vendedores salen cada mañana sabiendo a quién visitar primero.
               </motion.p>
               <motion.div className="hero-ctas" {...up(0.22)}>
                 <a className="btn btn--primary" href="#empezar">Quiero el mapa de mi zona</a>
