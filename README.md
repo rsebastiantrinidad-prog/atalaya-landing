@@ -1,6 +1,6 @@
 # Radar de Leads · landing
 
-Landing de Radar de Leads (Driven By People), dirección visual B "Barrio con vida". Incluye:
+Landing de Radar de Leads, dirección visual B "Barrio con vida". Incluye:
 
 - un barrio isométrico que se puede explorar con zoom;
 - la demo de Distribuidora Ferromax (datos inventados), con 5 pestañas.
@@ -53,3 +53,12 @@ npm run dev
 
 - Los textos son los aprobados de `demo-RadarLeadProspect/landing/landing-radar-de-leads.html`.
 - Se aplican las reglas acordadas: "apareció / ya no figura en Google Maps" en lugar de "abrió / cerró", y "Potencial de compra" × "Facilidad de contacto".
+
+## Publicación
+
+Cada push a `main` corre tests y build en GitHub Actions y publica en GitHub Pages:
+https://rsebastiantrinidad-prog.github.io/landing_local_radar_lead/
+
+## Si trabajás con agentes (Codex, Claude Code, Copilot)
+
+Las reglas compartidas están en [AGENTS.md](AGENTS.md); `CLAUDE.md` solo lo importa.

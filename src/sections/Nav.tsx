@@ -39,7 +39,7 @@ export function Nav() {
       <div className="nav-inner wrap">
         <a className="brand" href="#inicio" aria-label="Radar de Leads, inicio">
           <Logo />
-          <span className="brand-name">Radar de Leads <small>por Driven By People</small></span>
+          <span className="brand-name">Radar de Leads</span>
         </a>
         <nav className="nav-links" aria-label="Secciones">
           {LINKS.map(([href, label]) => <a key={href} href={href}>{label}</a>)}

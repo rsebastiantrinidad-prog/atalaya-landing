@@ -4,6 +4,8 @@ import { defineConfig } from "vitest/config";
 // La landing corre en :5180 para no chocar con el radar (8000), su front (5173) ni la demo (8010).
 export default defineConfig({
   plugins: [react()],
+  // rutas relativas: el build funciona igual en GitHub Pages (/landing_local_radar_lead/) que en cualquier carpeta
+  base: "./",
   server: { port: 5180, strictPort: true },
   preview: { port: 5180 },
   test: {

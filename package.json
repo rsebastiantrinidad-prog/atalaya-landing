@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Landing de Radar de Leads (Driven By People): barrio isométrico explorable y demo interactiva con datos inventados.",
+  "description": "Landing de Radar de Leads: barrio isométrico explorable y demo interactiva con datos inventados.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

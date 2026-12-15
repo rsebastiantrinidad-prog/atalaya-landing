@@ -156,6 +156,26 @@
 .final-box h2 { max-width: 20ch; margin-bottom: .3em; }
 .final-box .lead { margin: 0; }
 .final-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-.footer { border-top: 1px solid var(--border); padding: 28px 0; font-size: .9rem; color: var(--ink-muted); }
-.footer-inner { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
-.footer-brand { display: inline-flex; align-items: center; gap: 10px; }
+.footer { background: var(--surface-card); border-top: 1px solid var(--border); padding: clamp(48px, 6vw, 80px) 0 0; font-size: .95rem; color: var(--ink-muted); }
+.footer-top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr); gap: clamp(36px, 6vw, 96px); align-items: start; }
+.footer-about { display: grid; gap: 18px; justify-items: start; max-width: 380px; }
+.footer-about p { margin: 0; line-height: 1.55; }
+.footer-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; }
+.footer-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.footer-h { font-family: var(--font-display); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin: 0 0 10px; }
+.footer-col ul { list-style: none; margin: 0; padding: 0; }
+.footer-col a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; color: var(--ink-muted); transition: color var(--t-fast); }
+.footer-col a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.footer-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: clamp(40px, 5vw, 64px); padding: 22px 0 28px; border-top: 1px solid var(--border); font-size: .85rem; }
+.footer-bottom > :first-child { margin-right: auto; color: var(--ink); font-weight: 500; }
+.footer-top-link { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; text-decoration: none; font-weight: 600; color: var(--ink); }
+.footer-top-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 860px) {
+  .footer-top { grid-template-columns: 1fr; }
+  .footer-about { max-width: none; }
+}
+@media (max-width: 520px) {
+  .footer-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .footer-bottom > :first-child { margin-right: 0; }
+}

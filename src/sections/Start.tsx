@@ -52,7 +52,7 @@ export function Start() {
           </div>
         </div>
 
-        <div className="faq">
+        <div className="faq" id="preguntas">
           <Reveal><h3 className="sub-h">Preguntas frecuentes</h3></Reveal>
           {FAQ.map(([q, a]) => (
             <details key={q} className="faq-item">
