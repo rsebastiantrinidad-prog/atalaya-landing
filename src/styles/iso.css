@@ -41,6 +41,7 @@
   box-shadow: var(--shadow-lift), inset 0 0 0 1px rgba(36, 59, 83, .06);
   cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline-offset: 4px;
   contain: layout paint;
+  container: explorer / inline-size;
 }
 .explorer[data-dragging="true"] { cursor: grabbing; }
 .explorer[data-touch="on"] { touch-action: none; box-shadow: var(--shadow-lift), inset 0 0 0 3px var(--ink); }
@@ -72,10 +73,11 @@
   background: rgba(36, 59, 83, .92); color: #fff; padding: 6px 6px 6px 6px; border-radius: 999px; box-shadow: var(--shadow-lift); max-width: calc(100% - 32px); }
 .hint-tour { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--opportunity); color: var(--ink); font-weight: 700; cursor: pointer; white-space: nowrap; }
 .hint-tour:hover { background: #F0C266; }
-.hint-text { font-size: .85rem; padding-right: 12px; }
+.hint-text { font-size: .85rem; padding-right: 12px; white-space: nowrap; }
 .hint-text--touch { display: none; }
 @media (pointer: coarse) { .hint-text--pointer { display: none; } .hint-text--touch { display: inline; } }
-@media (max-width: 560px) { .hint-text { display: none !important; } }
+/* la instrucción va en la píldora solo si entra en una línea; si no, queda el botón solo */
+@container explorer (max-width: 719px) { .hint-text { display: none !important; } }
 
 .explorer-toast { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 3; pointer-events: none;
   background: rgba(36, 59, 83, .9); color: #fff; padding: 12px 18px; border-radius: var(--r-md); font-weight: 600; text-align: center; }
@@ -106,6 +108,9 @@
 .street-item:hover { border-color: var(--ink); }
 .street-item--on { border-color: var(--ink); background: var(--surface-muted); }
 .explorer-foot { margin: 10px 0 0; font-size: .82rem; color: var(--ink-muted); }
+/* en PC, la instrucción queda debajo del mapa (en pantallas táctiles el botón de la mano ya lo explica) */
+.foot-help { display: none; color: var(--ink); font-weight: 500; }
+@media (pointer: fine) { .foot-help { display: inline; } }
 
 @media (max-width: 640px) {
   .explorer { height: 62vh; min-height: 400px; max-height: 520px; border-radius: var(--r-md); }

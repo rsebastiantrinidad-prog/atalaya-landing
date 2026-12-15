@@ -250,7 +250,10 @@ export function CityExplorer({ onOpenInDemo }: { onOpenInDemo: (id: number) => v
           </motion.div>
         )}
       </AnimatePresence>
-      <p className="explorer-foot">Barrio ilustrativo con los datos inventados de la demo: no es un mapa real.</p>
+      <p className="explorer-foot">
+        <span className="foot-help">Arrastrá para moverte · Ctrl + rueda para acercar · tocá un comercio. </span>
+        Barrio ilustrativo con los datos inventados de la demo: no es un mapa real.
+      </p>
     </div>
   );
 }

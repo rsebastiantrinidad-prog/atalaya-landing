@@ -14,7 +14,7 @@ export function Hero() {
         <div className="hero-layout">
           <div className="hero-copy">
             <div>
-              <motion.span className="eyebrow" {...up(0)}><i className="dot dot--opp" aria-hidden="true" />Para distribuidoras con vendedores de calle</motion.span>
+              <motion.span className="eyebrow" {...up(0)}><i className="dot dot--opp" aria-hidden="true" />Para distribuidoras</motion.span>
               <motion.h1 id="hero-title" {...up(0.06)}>Cada comercio de tu zona, a la vista</motion.h1>
             </div>
             <div className="hero-side">

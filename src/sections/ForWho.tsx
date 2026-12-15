@@ -17,7 +17,7 @@ export function ForWho() {
         <div className="who">
           <Reveal as="article" className="who-main card">
             <div className="who-text">
-              <h3>Distribuidoras mayoristas con vendedores de calle</h3>
+              <h3>Distribuidoras mayoristas</h3>
               <p>Ferretería, materiales de construcción, alimentos, bebidas o limpieza. Equipos de 3 a 20 vendedores que viven de encontrar comercios, visitarlos y que no se les vayan.</p>
             </div>
             <IsoVignette center={c} width={22} height={300} pins={ids} pinScale={1.15} title="Una esquina del barrio con sus comercios marcados" />
