@@ -5,7 +5,9 @@ Si una regla cambia, se cambia **acá** y en el mismo commit que el código.
 
 ## Qué es este repo
 
-- Solo la **landing** de Atalaya (antes "Radar de Leads"): Vite + React 19 + TypeScript + Motion.
+- Solo la **landing** de Atalaya (antes "Radar de Leads"): Vite + React 19 + TypeScript + Motion. Dos páginas:
+  - `/` (`index.html`, `src/App.tsx`): la landing narrativa;
+  - `/demo/` (`demo/index.html`, `src/DemoPage.tsx`): el barrio explorable y la demo de 5 pestañas.
 - No va acá código del producto (LocalProspectRadar) ni de la demo con Leaflet (demo-RadarLeadProspect). Son repos separados.
 - La landing se publica sola en GitHub Pages con cada push a `main`. **`main` siempre tiene que pasar tests y build.**
 
@@ -30,6 +32,22 @@ npm run build
   - la torre es el invariante: no deformar, recolorear ni agregarle almenas, ojos o miras.
 - La paleta de marca ya son los tokens de `base.css`.
 
+## Estructura de la landing (guion v1.0, no negociable)
+
+- **Una sola historia, un territorio, una llamada principal.** Solo: portada, tres momentos y cierre, más encabezado y pie mínimos.
+  - Portada: qué es Atalaya y para quién. Se entiende sin hacer scroll.
+  - Momentos: "El mercado no termina en la lista de clientes." → "¿Cuántos comercios todavía no te compran?" → "Cada oportunidad, con un próximo paso."
+  - Cierre: "El territorio es el mismo. La manera de verlo, no." y la pregunta "¿Cuántos comercios de tu zona todavía no te compran?".
+- **No agregar secciones** (tarjetas de funcionalidades, comparativas, jornada de trabajo, tipos de cliente, preguntas frecuentes, testimonios, roadmap). Si algo no ayuda a entender qué oportunidad hay y qué hacer con ella, se saca.
+- **No incrustar la demo** en la landing (ni tablero, ni filtros, ni el barrio explorable): va en `/demo/`.
+- Voz externa y observadora: sin personajes, nombres de personas, diálogos ni testimonios inventados. La torre no habla.
+- No condicionar el mensaje a vendedores de calle ni a visitas presenciales. Sin jerga (leads, scoring, scraping, pipeline, IA, algoritmos).
+- **Mecánica:** el barrio (`src/story/TerritoryScene.tsx`) es el mismo en todas las etapas (`known`, `gap`, `discovery`, `action`, `resolved`); solo cambian capas por CSS con `data-stage`.
+  - Sin video, GIF, frames, autoplay, zoom cinematográfico ni animaciones en bucle. No mover edificios.
+  - Escritorio: barrio `sticky` + `IntersectionObserver` (línea de lectura a mitad de pantalla). Móvil: flujo normal, un barrio por bloque.
+  - Textos, cifras y etiquetas en HTML, nunca dentro del SVG. Nada esencial oculto esperando una animación.
+- **Sin JavaScript se tiene que leer igual:** el build prearma la portada (`src/entry-server.tsx`, `scripts/prerender.mjs`) y `main.tsx` hidrata. No usar `initial` de Motion con opacidad 0 en la landing.
+
 ## Reglas de texto (no negociables)
 
 - Español rioplatense, voseo ("tocá", "querés"). Frases cortas, sin jerga técnica para el cliente.
@@ -39,15 +57,18 @@ npm run build
   - no se dice "abrió", "cerró" ni "ya no aparece".
   - Solo los titulares generales pueden simplificar ("quién acaba de abrir").
 - Titular del hero: lo define el dueño del proyecto. No cambiarlo sin pedido explícito.
-- Cifra secundaria: "nuevos en Google Maps desde el último relevamiento".
+- Cifra secundaria (en la demo): "nuevos en Google Maps desde el último relevamiento".
+- Cifras del relato: **76** comercios fuera de la cartera · 121 identificados · 45 clientes identificados en el mapa, siempre con la nota de ejemplo ilustrativo.
 - **Puntaje de la demo:** "Potencial de compra" × "Facilidad de contacto".
 - **Clases de comercio:** "Visitar primero", "Vale la visita", "Fácil de contactar, compra chica", "Más adelante".
 - **Columnas del tablero:** Por contactar, Contactado, Interesado, Visita agendada, Propuesta enviada, Cliente nuevo.
 - **Filtro:** "Solo con celular".
 - Todo lo ilustrativo dice que usa **datos inventados** (barrio, plano, demo). No inventar métricas ni testimonios ni promesas que el producto no cumple.
 - "En desarrollo" queda separado de lo que ya existe.
-- CTA principal: "Quiero el mapa de mi zona". CTA secundario: "Probar la demo".
-  - El destino de contacto real está pendiente: hoy el CTA lleva a `#empezar`.
+- Menú: "Cómo funciona", "Ver demo" y el botón "Conocer mi zona".
+- CTA principal del cierre: "Quiero conocer mi zona". Secundario: "Ver la demo". En la portada: "Cómo funciona" y "Ver demo".
+  - El destino de contacto real está pendiente: hoy lleva a `#empezar`. Se cambia en un solo lugar: `src/links.ts`.
+- Confianza: "Sin instalar nada para el primer relevamiento." y "Tu cartera se usa solo con tu autorización y para el análisis acordado." No sumar promesas que el servicio no cumpla.
 
 ## Datos de la demo
 
@@ -81,7 +102,7 @@ npm run build
   - manzanas, locales y calles;
   - en qué local está cada comercio;
   - la proyección `iso()`.
-- `IsoScene.tsx` dibuja; es estático y está memorizado.
+- `IsoScene.tsx` dibuja; es estático y está memorizado. La torre de Atalaya va en la plaza del medio (`TOWER_AT`), con la geometría del isotipo y sin animación.
 - `useCamera.ts` mueve la cámara.
   - Escribe el `transform` **directo en el DOM**, no por `style` de Motion: con StrictMode, el encuadre inicial no se pintaba.
   - Las escalas de zoom son fijas (`STREET_SCALE`, `SHOP_SCALE`); el nivel de detalle depende de la escala real (`lodFor`).

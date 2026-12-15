@@ -2,16 +2,15 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/
 import { useEffect, useState } from "react";
 
 import { Marca } from "../brand";
+import { links, type Page } from "../links";
 import { Icon } from "../ui";
 
-const LINKS = [
-  ["#problema", "Qué resuelve"],
-  ["#demo", "Demo"],
-  ["#para-quien", "Para quién"],
-  ["#empezar", "Cómo empezamos"],
-] as const;
-
-export function Nav() {
+export function Nav({ page = "home" }: { page?: Page }) {
+  const L = links(page);
+  const items: [string, string, boolean][] = [
+    [L.how, "Cómo funciona", false],
+    [L.demo, "Ver demo", page === "demo"],
+  ];
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -27,13 +26,13 @@ export function Nav() {
   return (
     <header className={`nav${scrolled ? " nav--scrolled" : ""}`}>
       <div className="nav-inner wrap">
-        <a className="brand" href="#inicio" aria-label="Atalaya, inicio">
+        <a className="brand" href={L.home} aria-label="Atalaya, inicio">
           <Marca size={44} />
         </a>
         <nav className="nav-links" aria-label="Secciones">
-          {LINKS.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
+          {items.map(([href, label, cur]) => <a key={label} href={href} aria-current={cur ? "page" : undefined}>{label}</a>)}
         </nav>
-        <a className="btn btn--primary btn--sm nav-cta" href="#empezar">Quiero el mapa de mi zona</a>
+        <a className="btn btn--primary btn--sm nav-cta" href={L.contact}>Conocer mi zona</a>
         <button type="button" className="nav-menu" aria-expanded={open} aria-controls="menu-movil" onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Cerrar menú" : "Abrir menú"}>
           <Icon name={open ? "close" : "menu"} />
@@ -42,8 +41,8 @@ export function Nav() {
       <AnimatePresence>
         {open && (
           <motion.nav id="menu-movil" className="nav-sheet" aria-label="Secciones" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }}>
-            {LINKS.map(([href, label]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
-            <a className="btn btn--primary" href="#empezar" onClick={() => setOpen(false)}>Quiero el mapa de mi zona</a>
+            {items.map(([href, label, cur]) => <a key={label} href={href} aria-current={cur ? "page" : undefined} onClick={() => setOpen(false)}>{label}</a>)}
+            <a className="btn btn--primary" href={L.contact} onClick={() => setOpen(false)}>Conocer mi zona</a>
           </motion.nav>
         )}
       </AnimatePresence>

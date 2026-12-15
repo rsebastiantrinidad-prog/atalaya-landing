@@ -1,69 +1,48 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { render, screen } from "@testing-library/react";
 
 import { App } from "./App";
-import { NO_CLIENTES } from "./data/demo";
 
 describe("landing", () => {
-  it("muestra el título aprobado, los dos llamados a la acción y la cifra de oportunidad", () => {
+  it("la portada dice qué es Atalaya y para quién, con sus dos accesos", () => {
     render(<App />);
     expect(screen.getByRole("heading", { level: 1, name: "Cada comercio de tu zona, a la vista" })).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: /Quiero el mapa de mi zona/ }).length).toBeGreaterThan(0);
-    expect(screen.getAllByRole("link", { name: "Probar la demo" }).length).toBeGreaterThan(0);
-    expect(screen.getByText("comercios de la zona todavía no te compran")).toBeInTheDocument();
-    expect(screen.getByText("Ejemplo con datos inventados")).toBeInTheDocument();
+    expect(screen.getByText(/Atalaya ayuda a las distribuidoras mayoristas/)).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: "Cómo funciona" })[0]).toHaveAttribute("href", "#como-funciona");
+    expect(screen.getAllByRole("link", { name: "Ver demo" })[0]).toHaveAttribute("href", "demo/");
   });
 
-  it("mantiene los anclajes de la landing original", () => {
-    const { container } = render(<App />);
-    for (const id of ["inicio", "problema", "fuertes", "demo", "lunes", "para-quien", "empezar"]) {
-      expect(container.querySelector(`#${id}`)).not.toBeNull();
-    }
+  it("cuenta la historia en orden y termina en el cierre", () => {
+    render(<App />);
+    const titles = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+    expect(titles).toEqual([
+      "El mercado no termina en la lista de clientes.",
+      "¿Cuántos comercios todavía no te compran?",
+      "Cada oportunidad, con un próximo paso.",
+      "El territorio es el mismo. La manera de verlo, no.",
+      "¿Cuántos comercios de tu zona todavía no te compran?",
+    ]);
+    expect(screen.getAllByRole("link", { name: "Quiero conocer mi zona" }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: "Ver la demo" })[0]).toHaveAttribute("href", "demo/");
   });
 
-  it("nunca afirma que un comercio abrió o cerró: habla de Google Maps", () => {
+  it("muestra las cifras del ejemplo y aclara que es ilustrativo", () => {
+    render(<App />);
+    expect(screen.getByText("76")).toBeInTheDocument();
+    expect(screen.getByText("comercios fuera de tu cartera")).toBeInTheDocument();
+    expect(screen.getByText(/Ejemplo ilustrativo\. Los resultados dependen de la cobertura/)).toBeInTheDocument();
+  });
+
+  it("no incrusta la demo ni promete aperturas o cierres", () => {
     const { container } = render(<App />);
+    expect(screen.queryByRole("tab")).toBeNull();
     const text = container.textContent ?? "";
-    expect(text).not.toMatch(/Ya no aparece\b/);
-    expect(text).toMatch(/nuevos en Google Maps desde el último relevamiento/);
+    expect(text).not.toMatch(/\b(abrió|cerró|ya no aparece)\b/i);
+    expect(text).not.toMatch(/Radar de Leads|Driven By People/);
   });
 
-  it("entrar a una calle lista sus ferreterías", async () => {
-    const user = userEvent.setup();
-    render(<App />);
-    await user.click(screen.getByRole("button", { name: "Av. del Comercio" }));
-    expect(await screen.findByText(/ferreterías, \d+ todavía no te compran/)).toBeInTheDocument();
-  });
-});
-
-describe("demo", () => {
-  it("A quién visitar lista los 76 no clientes y filtra por celular", async () => {
-    const user = userEvent.setup();
-    render(<App />);
-    await user.click(screen.getByRole("tab", { name: "A quién visitar" }));
-    const list = await screen.findByRole("list", { name: "Comercios por prioridad de visita" }, { timeout: 5000 });
-    expect(within(list).getAllByRole("listitem")).toHaveLength(NO_CLIENTES.length);
-    await user.click(screen.getByRole("checkbox", { name: "Solo con celular" }));
-    const conCel = NO_CLIENTES.filter((d) => d.cel).length;
-    // las filas que salen se desvanecen antes de irse
-    await waitFor(() => expect(within(list).getAllByRole("listitem")).toHaveLength(conCel), { timeout: 3000 });
-  });
-
-  it("en Seguimiento, mover una tarjeta vencida quita el aviso", async () => {
-    const user = userEvent.setup();
-    render(<App />);
-    await user.click(screen.getByRole("tab", { name: "Seguimiento" }));
-    expect(await screen.findByText(/2 seguimientos vencidos/)).toBeInTheDocument();
-    const mover = screen.getAllByRole("button", { name: /^Mover .* a Interesado$/ });
-    await user.click(mover[0]);
-    expect(await screen.findByText(/1 seguimiento vencido/)).toBeInTheDocument();
-  });
-
-  it("las pestañas se recorren con las flechas del teclado", async () => {
-    const user = userEvent.setup();
-    render(<App />);
-    screen.getByRole("tab", { name: "Territorio" }).focus();
-    await user.keyboard("{ArrowRight}");
-    expect(screen.getByRole("tab", { name: "A quién visitar" })).toHaveAttribute("aria-selected", "true");
+  it("en móvil cada momento trae su barrio en su etapa", () => {
+    const { container } = render(<App />);
+    const stages = [...container.querySelectorAll(".territory")].map((t) => t.getAttribute("data-stage"));
+    expect(stages).toEqual(["known", "gap", "discovery", "action"]);
   });
 });

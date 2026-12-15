@@ -69,11 +69,11 @@
 .ctl--touch { display: none; }
 @media (pointer: coarse) { .ctl--touch { display: grid; } }
 
-.explorer-hint { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; display: flex; align-items: center; gap: 12px; z-index: 2;
-  background: rgba(36, 59, 83, .92); color: #fff; padding: 6px 6px 6px 6px; border-radius: 999px; box-shadow: var(--shadow-lift); max-width: calc(100% - 32px); }
-.hint-tour { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--opportunity); color: var(--ink); font-weight: 700; cursor: pointer; white-space: nowrap; }
+/* el botón va solo, sin marco alrededor; la instrucción, si entra, es una etiqueta aparte */
+.explorer-hint { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; display: flex; align-items: center; gap: 10px; z-index: 2; max-width: calc(100% - 32px); }
+.hint-tour { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: var(--opportunity); color: var(--ink); font-weight: 700; cursor: pointer; white-space: nowrap; box-shadow: var(--shadow-soft); }
 .hint-tour:hover { background: #F0C266; }
-.hint-text { font-size: .85rem; padding-right: 12px; white-space: nowrap; }
+.hint-text { font-size: .85rem; white-space: nowrap; background: rgba(36, 59, 83, .9); color: #fff; padding: 9px 14px; border-radius: 999px; }
 .hint-text--touch { display: none; }
 @media (pointer: coarse) { .hint-text--pointer { display: none; } .hint-text--touch { display: inline; } }
 /* la instrucción va en la píldora solo si entra en una línea; si no, queda el botón solo */
@@ -124,9 +124,5 @@
   .mini-ficha { right: 10px; left: 10px; bottom: 10px; width: auto; }
 }
 
-/* escenas estáticas (problema, beneficios) */
-.iso-frame { position: relative; overflow: hidden; border-radius: var(--r-md); background: linear-gradient(180deg, #EEF3F1, #E1E9E8); }
-.iso-frame > svg { position: static; width: 100%; height: auto; display: block; }
-.iso-frame .iso-pins { position: absolute; inset: 0; width: 100%; height: 100%; }
 .street-glow { animation: glow-in 600ms var(--ease-out) 250ms both; }
 @keyframes glow-in { from { opacity: 0; } to { opacity: 1; } }

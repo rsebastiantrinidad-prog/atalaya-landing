@@ -120,8 +120,43 @@ function depotShape(l: Lot): El[] {
 function plazaShape(l: Lot, i: number): El[] {
   const k = l.key;
   const out = box(k, l.x - 0.1, l.y - 0.1, l.w + 0.2, l.d + 0.2, 0.2, C.grassSide, C.grassSide, C.grass);
+  if (l.col === 1) return out;   // la columna del medio es de la torre
   out.push(tree(`${k}t1`, l.x + 1.0, l.y + 1.4, i));
   out.push(tree(`${k}t2`, l.x + 2.5, l.y + 3.6, i + 1));
+  return out;
+}
+
+/** Centro de la torre: en el medio de la plaza. */
+export const TOWER_AT = { x: 38, y: 38 } as const;
+
+/** La atalaya: la misma geometría del isotipo (src/brand.tsx), en el barrio. Sin animación. */
+function towerShape(): El[] {
+  const { x: cx, y: cy } = TOWER_AT;
+  const T = { body: "#ECE6D8", bodyShade: "#D6CCB8", ivory: "#FAFAF7", ivoryShade: "#E4E2DA", ink: C.ink, inkDark: "#1A2D40", inkLight: "#34506D", stone: "#C7D5DF", amber: "#E9B44C" };
+  const out: El[] = [];
+  const [gx, gy] = P(cx, cy, 0);
+  out.push(<ellipse key="tw-sh" cx={gx} cy={gy + 4} rx={46} ry={20} fill={C.ink} opacity={0.1} />);
+  out.push(...box("tw-base", cx - 2.3, cy - 2.3, 4.6, 4.6, 0.45, T.ivoryShade, T.ivoryShade, T.ivory));
+  // cuerpo que se afina hacia arriba
+  const b = 1.75, t = 1.35, z0 = 0.45, z1 = 8.6;
+  out.push(poly("tw-bl", [P(cx - b, cy + b, z0), P(cx + b, cy + b, z0), P(cx + t, cy + t, z1), P(cx - t, cy + t, z1)], T.body));
+  out.push(poly("tw-br", [P(cx + b, cy - b, z0), P(cx + b, cy + b, z0), P(cx + t, cy + t, z1), P(cx + t, cy - t, z1)], T.bodyShade));
+  out.push(poly("tw-win", [P(cx - 0.3, cy + 1.56, 4.2), P(cx + 0.3, cy + 1.56, 4.2), P(cx + 0.3, cy + 1.52, 5.6), P(cx - 0.3, cy + 1.52, 5.6)], T.ink));
+  out.push(...box("tw-band", cx - 1.65, cy - 1.65, 3.3, 3.3, 0.45, T.ivory, T.ivoryShade, T.ivory, 8.4));
+  // mirador con aberturas
+  const m = 1.9, mz0 = 8.85, mz1 = 11.0;
+  out.push(...box("tw-mir", cx - m, cy - m, 2 * m, 2 * m, mz1 - mz0, T.ink, T.inkDark, T.ink, mz0));
+  for (const o of [-1.5, 0.25]) {
+    out.push(poly(`tw-ol${o}`, [P(cx + o, cy + m, 9.25), P(cx + o + 1.25, cy + m, 9.25), P(cx + o + 1.25, cy + m, 10.6), P(cx + o, cy + m, 10.6)], T.ivory));
+    out.push(poly(`tw-or${o}`, [P(cx + m, cy + o, 9.25), P(cx + m, cy + o + 1.25, 9.25), P(cx + m, cy + o + 1.25, 10.6), P(cx + m, cy + o, 10.6)], T.stone));
+  }
+  // cubierta, mástil y bandera ámbar (estática)
+  const r = 2.5, apex = 13.4;
+  out.push(poly("tw-rl", [P(cx - r, cy + r, mz1), P(cx + r, cy + r, mz1), P(cx, cy, apex)], T.inkLight));
+  out.push(poly("tw-rr", [P(cx + r, cy - r, mz1), P(cx + r, cy + r, mz1), P(cx, cy, apex)], T.ink));
+  const [px0, py0] = P(cx, cy, apex - 0.1), [px1, py1] = P(cx, cy, 17.2);
+  out.push(<line key="tw-pole" x1={px0} y1={py0} x2={px1} y2={py1} stroke={T.ink} strokeWidth={2.6} strokeLinecap="round" />);
+  out.push(poly("tw-flag", [P(cx, cy, 17.2), P(cx + 2.7, cy - 0.7, 16.35), P(cx, cy, 15.5)], T.amber));
   return out;
 }
 
@@ -139,6 +174,8 @@ function buildScene(region?: (l: Lot) => boolean): Item[] {
       items.push({ depth: bx + by + BLOCK * 2, el: tree(`tc${bi}${bj}`, bx + BLOCK - 0.2, by + BLOCK - 0.2, bi + bj) });
     }
   }
+  // la torre va después de la plaza y antes de las manzanas de adelante
+  if (!region || LOTS.some((l) => l.kind === "plaza" && region(l))) items.push({ depth: 87.5, el: towerShape() });
   LOTS.forEach((l, i) => {
     if (region && !region(l)) return;
     const depth = l.x + l.w + l.y + l.d;

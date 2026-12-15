@@ -1,0 +1,114 @@
+/* ---------- relato: portada, tres momentos y cierre sobre un solo territorio ---------- */
+
+.story { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); grid-template-rows: repeat(6, auto); column-gap: clamp(32px, 4.5vw, 72px); }
+.story > .beat { grid-column: 1; }
+.story-visual { grid-column: 2; grid-row: 1 / 6; }
+/* el cierre va a todo el ancho, ya fuera del barrio fijo */
+.story > .beat--close { grid-column: 1 / -1; }
+/* el barrio queda fijo mientras avanza el texto, y se suelta al terminar el relato */
+.story-sticky { position: sticky; top: max(88px, calc(50vh - 300px)); }
+
+.beat { min-height: 40vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 24px 0; }
+.beat > p { font-size: clamp(1.06rem, 1rem + .3vw, 1.2rem); color: var(--ink-muted); max-width: 46ch; }
+.beat h2 { font-size: clamp(1.7rem, 1.1rem + 1.6vw, 2.4rem); max-width: 18ch; }
+.beat--hero { min-height: min(70vh, 680px); padding-top: clamp(16px, 3vw, 40px); }
+.beat--hero h1 { font-size: clamp(2.4rem, 1.3rem + 2.6vw, 3.6rem); max-width: 13ch; margin-bottom: .4em; }
+.beat--hero .lead { margin-bottom: 28px; max-width: 40ch; }
+.beat--resolved { min-height: 0; padding-top: 48px; }
+.beat--close { min-height: auto; padding: 32px 0 clamp(48px, 6vw, 80px); align-items: stretch; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* tarjetas de datos de cada momento: siempre visibles (no dependen de animaciones) */
+.story-card { background: var(--surface-card); border: 1px solid var(--border); border-radius: var(--r-md); box-shadow: var(--shadow-soft); padding: 16px 18px; width: 100%; max-width: 440px; margin: 4px 0 0; }
+.story-card-h { font-family: var(--font-display); font-weight: 700; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 8px; }
+.story-card-foot { font-size: .86rem; color: var(--ink-muted); margin: 10px 0 0; }
+.mini-list, .actions { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.mini-list li { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 10px; align-items: center; padding: 6px 0; }
+.mini-list li b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini-list li span { grid-column: 2; font-size: .86rem; color: var(--ink-muted); }
+
+.metric-main { display: flex; align-items: center; gap: 14px; margin: 0; }
+.metric-main b { font-family: var(--font-display); font-weight: 800; font-size: clamp(3.2rem, 2.4rem + 2.4vw, 4.4rem); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.metric-main span { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 1.05rem; line-height: 1.3; }
+.metric-sub { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--border); font-size: .92rem; color: var(--ink-muted); }
+.metric-sub b { font-family: var(--font-display); color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.actions { gap: 0; }
+.actions li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px 0; }
+.actions li + li { border-top: 1px solid var(--border); }
+.actions li > span { display: grid; gap: 2px; min-width: 0; }
+.actions .sw { margin-top: 2px; }
+.action-tag { font-family: var(--font-display); font-weight: 700; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); }
+.actions b { font-weight: 600; }
+.action-why { font-size: .86rem; color: var(--ink-muted); }
+
+.close-box { background: var(--surface-muted); border-radius: var(--r-lg); padding: clamp(24px, 3.5vw, 44px); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 8px clamp(28px, 4vw, 64px); align-items: center; }
+.close-box h2, .close-box > p { grid-column: 1; }
+.close-box > p { margin: 0; }
+.close-act { grid-column: 2; grid-row: 1 / span 2; display: grid; gap: 4px; }
+.close-box h2 { max-width: 20ch; }
+.close-box > p { color: var(--ink-muted); max-width: 46ch; }
+.trust { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 6px; font-size: .92rem; color: var(--ink-muted); }
+.trust li { display: flex; gap: 10px; }
+.trust li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: .55em; border-radius: 2px; background: var(--client); }
+
+/* ---------- el territorio ---------- */
+.territory-fig { margin: 0; }
+.territory { position: relative; width: 100%; aspect-ratio: 1891 / 1242; background: var(--surface-muted); border-radius: var(--r-lg); --pin-k: 2.6; }
+.territory .iso-scene, .story-pins { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.territory-cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 12px 4px 0; font-size: .88rem; color: var(--ink-muted); }
+.legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--ink); }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.territory-note { font-size: .82rem; }
+
+/* marcadores: forma + color (nunca solo color). Tamaño fijo en pantalla con --pin-k */
+.sp-k { transform: scale(calc(var(--pin-k) * 1.25)); }
+/* barrio chico (móvil): marcadores más chicos para que no tapen las manzanas */
+@media (max-width: 560px) { .territory .sp-k { transform: scale(calc(var(--pin-k) * .8)); } }
+.sp-k > * { opacity: 0; transform-box: fill-box; transform-origin: center; transition: opacity 280ms var(--ease-out), scale 280ms var(--ease-out), translate 280ms var(--ease-out); }
+.sp-neutral, .sw-neutral { fill: #A7B6C2; stroke: #fff; stroke-width: 1.2; }
+.sp-cli, .sw-cli { fill: var(--client); stroke: #fff; stroke-width: 1.6; }
+.sp-in, .sw-in { fill: #fff; stroke: var(--inactive); stroke-width: 2.6; }
+.sp-opp, .sw-opp { fill: var(--opportunity); stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; }
+.sp-alta, .sw-alta { fill: none; stroke: #B57F14; stroke-width: 1.6; stroke-dasharray: 3 2.4; }
+.sp-prio rect, .sw-prio rect { fill: var(--ink); }
+.sp-prio path, .sw-prio path { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sw-zone { fill: rgba(36, 59, 83, .08); stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 2.5; }
+.sw { flex: none; }
+
+.story-zone { fill: rgba(36, 59, 83, .13); stroke: var(--ink); stroke-width: 3; stroke-dasharray: 10 7; vector-effect: non-scaling-stroke; opacity: 0; transition: opacity 280ms var(--ease-out); }
+[data-stage="gap"] .story-zone { opacity: 1; }
+
+/* clientes: siempre a la vista. En el punto ciego se destacan */
+.sp--cli .sp-cli { opacity: 1; }
+[data-stage="known"] .sp--in .sp-cli, [data-stage="gap"] .sp--in .sp-cli, [data-stage="discovery"] .sp--in .sp-cli { opacity: 1; }
+[data-stage="gap"] .sp-cli { scale: 1.3; }
+/* el resto del mercado: neutro hasta el descubrimiento; ahí pasa a ámbar, de a poco */
+[data-stage="known"] .sp--no .sp-neutral, [data-stage="gap"] .sp--no .sp-neutral { opacity: 1; }
+.sp-opp { scale: .4; }
+[data-stage="discovery"] .sp--no .sp-opp, [data-stage="action"] .sp--no .sp-opp, [data-stage="resolved"] .sp--no .sp-opp { opacity: 1; scale: 1; transition-delay: var(--d, 0ms); }
+/* acción: prioridades, nuevos en Google Maps y clientes sin compras */
+[data-stage="action"] .sp--in .sp-in, [data-stage="resolved"] .sp--in .sp-in { opacity: 1; }
+.sp-prio { translate: 0 -6px; }
+[data-stage="action"] .sp--prio .sp-prio, [data-stage="resolved"] .sp--prio .sp-prio { opacity: 1; translate: 0 0; }
+[data-stage="action"] .sp--alta.sp--no .sp-alta { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-k > *, .story-zone { transition: none !important; }
+}
+
+/* ---------- móvil y tablet: flujo normal, sin barrio fijo ---------- */
+@media (max-width: 899px) {
+  .story { display: block; }
+  .beat { min-height: 0; padding: 28px 0; }
+  .beat--hero { min-height: 0; padding-top: 12px; }
+  .beat--hero h1 { max-width: 14ch; }
+  .story-visual { margin: 0 0 8px; }
+  .story-sticky { position: static; }
+  .beat-scene { width: 100%; margin-top: 20px; }
+  .story-card { max-width: none; }
+  .beat--close { padding-bottom: 56px; }
+  .close-box { grid-template-columns: 1fr; }
+  .close-act { grid-column: 1; grid-row: auto; margin-top: 16px; }
+}
+@media (max-width: 480px) { .ctas .btn { width: 100%; } }

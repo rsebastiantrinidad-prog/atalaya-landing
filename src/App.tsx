@@ -1,30 +1,17 @@
-import { Demo } from "./demo/Demo";
-import { Benefits } from "./sections/Benefits";
-import { Final, Footer } from "./sections/Final";
-import { ForWho } from "./sections/ForWho";
-import { Hero } from "./sections/Hero";
-import { Monday } from "./sections/Monday";
+import { Footer } from "./sections/Footer";
 import { Nav } from "./sections/Nav";
-import { Problem } from "./sections/Problem";
-import { Start } from "./sections/Start";
-import { DemoProvider } from "./state";
+import { Story } from "./story/Story";
 
+/** La landing: portada, relato y cierre sobre un solo territorio. La demo vive aparte, en demo/. */
 export function App() {
   return (
-    <DemoProvider>
+    <>
       <a className="skip" href="#contenido">Saltar al contenido</a>
       <Nav />
       <main id="contenido">
-        <Hero />
-        <Problem />
-        <Benefits />
-        <Demo />
-        <Monday />
-        <ForWho />
-        <Start />
-        <Final />
+        <Story />
       </main>
       <Footer />
-    </DemoProvider>
+    </>
   );
 }

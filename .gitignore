@@ -6,3 +6,4 @@ Thumbs.db
 
 # configuración local del editor/asistente
 .claude/
+dist-ssr
