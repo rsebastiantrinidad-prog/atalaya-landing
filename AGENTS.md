@@ -37,12 +37,12 @@ npm run build
 - **Una sola historia, un territorio, una llamada principal.** Solo: portada, tres momentos y cierre, más encabezado y pie mínimos.
   - Portada: qué es Atalaya y para quién. Se entiende sin hacer scroll.
   - Momentos: "Elegí dónde vender" → "Encontrá posibles clientes" → "Decidí a quién llamar".
-  - Cierre: "¿Cuántos comercios de tu zona todavía no te compran?".
+  - Cierre: después de la pregunta «¿Cuántos comercios de tu zona todavía no te compran?», una historia gráfica breve sigue dos lunes de una distribuidora. La historia condensa el círculo de Dan Harmon sin explicar el método al visitante.
 - **No agregar secciones** (tarjetas de funcionalidades, comparativas, jornada de trabajo, tipos de cliente, preguntas frecuentes, testimonios, roadmap). Si algo no ayuda a entender qué oportunidad hay y qué hacer con ella, se saca.
 - **No incrustar la demo** en la landing (ni tablero, ni filtros, ni el barrio explorable): va en `/demo/`.
 - Voz externa y observadora: sin personajes, nombres de personas, diálogos ni testimonios inventados. La torre no habla.
 - No condicionar el mensaje a vendedores de calle ni a visitas presenciales. Evitar "mercado" y "cartera" en el texto para clientes. Sin jerga (leads, scoring, scraping, pipeline, IA, algoritmos).
-- **Mecánica:** una vista fija de Google Maps en la portada, con marcadores ilustrativos seleccionables. Tres pasos juntos en escritorio y tablet, en columna en celular. Sin video ni animaciones en bucle.
+- **Mecánica:** una vista fija de Google Maps en la portada, con marcadores ilustrativos seleccionables. Tres pasos conectados sin tarjetas, juntos en escritorio y tablet, en columna en celular. En el relato, la ilustración conceptual queda fija al costado en escritorio y sigue el flujo del texto en pantallas chicas. Sin video ni animaciones en bucle.
 - **Sin JavaScript se tiene que leer igual:** el build prearma la portada (`src/entry-server.tsx`, `scripts/prerender.mjs`) y `main.tsx` hidrata. No usar `initial` de Motion con opacidad 0 en la landing.
 
 ## Reglas de texto (no negociables)
@@ -96,7 +96,7 @@ npm run build
 ## Mapa de la portada y la demo
 
 - `src/demo/PlanMap.tsx` comparte la vista fija de Córdoba. Los marcadores usan coordenadas inventadas y se agrupan cuando falta espacio. La demo ofrece un selector de comercios como alternativa.
-- `src/iso/` conserva la versión anterior sin cargarla en ninguna de las dos páginas.
+- `src/iso/` aporta la torre de marca al relato ilustrado. El explorador anterior sigue fuera de ambas páginas.
 
 ## Accesibilidad
 

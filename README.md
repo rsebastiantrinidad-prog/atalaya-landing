@@ -2,7 +2,7 @@
 
 Landing de Atalaya, inteligencia comercial territorial (antes "Radar de Leads"), alineada con Brand Origin 1.1. Son dos páginas:
 
-- **La landing (`/`)** presenta Atalaya en tres pasos y muestra 15 ferreterías de ejemplo.
+- **La landing (`/`)** presenta Atalaya en tres pasos y muestra 15 ferreterías de ejemplo. Después de la pregunta, una historia ilustrada acompaña a una distribuidora entre dos lunes.
 - **La demo (`/demo/`)** ofrece cinco pestañas y permite seleccionar las 121 ferreterías del ejemplo.
 
 ## Correrla en tu PC

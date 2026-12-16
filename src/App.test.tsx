@@ -14,12 +14,21 @@ describe("landing", () => {
 
   it("agrupa tres pasos y ofrece contacto por WhatsApp", () => {
     render(<App />);
-    expect(screen.getAllByRole("heading", { level: 3 }).map(h => h.textContent)).toEqual([
+    expect(within(screen.getByRole("region", { name: /Cómo funciona Atalaya/ })).getAllByRole("heading", { level: 3 }).map(h => h.textContent)).toEqual([
       "Elegí dónde vender", "Encontrá posibles clientes", "Decidí a quién llamar",
     ]);
     const contact = screen.getByRole("link", { name: /por WhatsApp/ });
     expect(contact.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/5493513294903\?text=/);
     expect(screen.getByRole("link", { name: "Ver la demo" })).toHaveAttribute("href", "demo/");
+  });
+
+  it("cuenta la historia después de la pregunta y antes del contacto", () => {
+    render(<App />);
+    const story = screen.getByRole("region", { name: /¿Cuántos comercios/ });
+    expect(within(story).getAllByRole("heading", { level: 3 }).map(h => h.textContent)).toEqual([
+      "Los pedidos de siempre", "A dos cuadras de un cliente", "El primer mensaje", "Que un día también reconozcas ese nombre.",
+    ]);
+    expect(story.querySelectorAll(".story-inline [data-scene]")).toHaveLength(3);
   });
 
   it("aclara que las cifras son un ejemplo", () => {

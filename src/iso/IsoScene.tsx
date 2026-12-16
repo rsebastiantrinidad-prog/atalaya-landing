@@ -130,7 +130,7 @@ function plazaShape(l: Lot, i: number): El[] {
 export const TOWER_AT = { x: 38, y: 38 } as const;
 
 /** La atalaya: la misma geometría del isotipo (src/brand.tsx), en el barrio. Sin animación. */
-function towerShape(): El[] {
+export function towerShape(): El[] {
   const { x: cx, y: cy } = TOWER_AT;
   const T = { body: "#ECE6D8", bodyShade: "#D6CCB8", ivory: "#FAFAF7", ivoryShade: "#E4E2DA", ink: C.ink, inkDark: "#1A2D40", inkLight: "#34506D", stone: "#C7D5DF", amber: "#E9B44C" };
   const out: El[] = [];
