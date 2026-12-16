@@ -5,6 +5,9 @@ export type Page = "home" | "demo";
 
 const CONTACT = "https://wa.me/5493513294903?text=" + encodeURIComponent("Hola, quiero más información sobre Atalaya para mi zona.");
 
+// WhatsApp se abre en otra pestaña: así la landing sigue abierta al volver.
+export const EXTERNO = { target: "_blank", rel: "noopener noreferrer" } as const;
+
 export function links(page: Page) {
   const home = page === "home" ? "" : "../";
   return {

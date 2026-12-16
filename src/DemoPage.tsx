@@ -1,5 +1,5 @@
 import { Demo } from "./demo/Demo";
-import { links } from "./links";
+import { EXTERNO, links } from "./links";
 import { Footer } from "./sections/Footer";
 import { Nav } from "./sections/Nav";
 import { DemoProvider } from "./state";
@@ -19,7 +19,7 @@ export function DemoPage() {
           </div>
         </section>
         <Demo />
-        <div className="wrap demo-contact"><a className="btn btn--primary" href={L.contact}>Pedí más información por WhatsApp</a></div>
+        <div className="wrap demo-contact"><a className="btn btn--primary" href={L.contact} {...EXTERNO}>Pedí más información por WhatsApp</a></div>
       </main>
       <Footer page="demo" />
     </DemoProvider>

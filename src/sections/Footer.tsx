@@ -1,5 +1,5 @@
 import { Marca } from "../brand";
-import { links, type Page } from "../links";
+import { EXTERNO, links, type Page } from "../links";
 
 /** Pie mínimo: marca, los mismos tres accesos del menú y el aviso de datos inventados. */
 export function Footer({ page = "home" }: { page?: Page }) {
@@ -12,7 +12,7 @@ export function Footer({ page = "home" }: { page?: Page }) {
           <nav className="footer-nav" aria-label="Pie de página">
             <a href={L.how}>Cómo funciona</a>
             <a href={L.demo}>Ver demo</a>
-            <a href={L.contact}>Conocer mi zona</a>
+            <a href={L.contact} {...EXTERNO}>Conocer mi zona</a>
           </nav>
         </div>
         <div className="footer-bottom">

@@ -1,5 +1,5 @@
 import { DIC, NO_CLIENTES } from "../data/demo";
-import { links } from "../links";
+import { EXTERNO, links } from "../links";
 import { TerritoryScene } from "./TerritoryScene";
 
 export function Story() {
@@ -48,7 +48,7 @@ export function Story() {
           <h2 id="close-title">¿Cuántos comercios de tu zona todavía no te compran?</h2>
           <p>Escribinos y contanos qué vendés y en qué zona trabajás.</p>
           <div className="ctas">
-            <a className="btn btn--primary" href={L.contact}>Pedí más información por WhatsApp</a>
+            <a className="btn btn--primary" href={L.contact} {...EXTERNO}>Pedí más información por WhatsApp</a>
             <a className="btn btn--secondary" href={L.demo}>Ver la demo</a>
           </div>
         </div>
