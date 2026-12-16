@@ -2,7 +2,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/
 import { useEffect, useState } from "react";
 
 import { Marca } from "../brand";
-import { links, type Page } from "../links";
+import { EXTERNO, links, type Page } from "../links";
 import { Icon } from "../ui";
 
 export function Nav({ page = "home" }: { page?: Page }) {
@@ -32,7 +32,7 @@ export function Nav({ page = "home" }: { page?: Page }) {
         <nav className="nav-links" aria-label="Secciones">
           {items.map(([href, label, cur]) => <a key={label} href={href} aria-current={cur ? "page" : undefined}>{label}</a>)}
         </nav>
-        <a className="btn btn--primary btn--sm nav-cta" href={L.contact}>Conocer mi zona</a>
+        <a className="btn btn--primary btn--sm nav-cta" href={L.contact} {...EXTERNO}>Conocer mi zona</a>
         <button type="button" className="nav-menu" aria-expanded={open} aria-controls="menu-movil" onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Cerrar menú" : "Abrir menú"}>
           <Icon name={open ? "close" : "menu"} />
@@ -42,7 +42,7 @@ export function Nav({ page = "home" }: { page?: Page }) {
         {open && (
           <motion.nav id="menu-movil" className="nav-sheet" aria-label="Secciones" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }}>
             {items.map(([href, label, cur]) => <a key={label} href={href} aria-current={cur ? "page" : undefined} onClick={() => setOpen(false)}>{label}</a>)}
-            <a className="btn btn--primary" href={L.contact} onClick={() => setOpen(false)}>Conocer mi zona</a>
+            <a className="btn btn--primary" href={L.contact} {...EXTERNO} onClick={() => setOpen(false)}>Conocer mi zona</a>
           </motion.nav>
         )}
       </AnimatePresence>

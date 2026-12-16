@@ -33,6 +33,16 @@ describe("landing", () => {
     expect(story.querySelectorAll(".story-inline [data-scene]")).toHaveLength(3);
   });
 
+  it("abre WhatsApp en otra pestaña para no cerrar la landing", () => {
+    render(<App />);
+    const whatsapp = screen.getAllByRole("link").filter(a => a.getAttribute("href")?.startsWith("https://wa.me/"));
+    expect(whatsapp.length).toBeGreaterThanOrEqual(3);
+    for (const a of whatsapp) {
+      expect(a).toHaveAttribute("target", "_blank");
+      expect(a).toHaveAttribute("rel", "noopener noreferrer");
+    }
+  });
+
   it("aclara que las cifras son un ejemplo", () => {
     render(<App />);
     expect(screen.getByText(/De los 121 negocios del ejemplo, 45/)).toBeInTheDocument();

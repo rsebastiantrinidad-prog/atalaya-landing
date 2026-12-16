@@ -1,5 +1,5 @@
 import { ShopStory } from "./ShopStory";
-import { links } from "../links";
+import { EXTERNO, links } from "../links";
 import { TerritoryScene } from "./TerritoryScene";
 
 export function Story() {
@@ -48,7 +48,7 @@ export function Story() {
             <p>El lunes siguiente, junto a los pedidos de siempre, tenés una conversación para retomar. Imaginá que, en unos meses, también preparás ese pedido de memoria.</p>
             <p className="story-invite">¿A qué negocios te gustaría llegar en tu zona?</p>
             <div className="ctas">
-              <a className="btn btn--primary" href={L.contact}>Pedí más información por WhatsApp</a>
+              <a className="btn btn--primary" href={L.contact} {...EXTERNO}>Pedí más información por WhatsApp</a>
               <a className="btn btn--secondary" href={L.demo}>Ver la demo</a>
             </div>
           </div>
