@@ -57,24 +57,24 @@ function useActiveStage(root: RefObject<HTMLElement | null>, enabled: boolean): 
   return stage;
 }
 
-function Beat({ id, stage, title, children, scene }: { id?: string; stage: StoryStage; title: string; children: ReactNode; scene: boolean }) {
+function Beat({ id, stage, title, children, scene }: { id?: string; stage: keyof typeof STEP; title: string; children: ReactNode; scene: boolean }) {
   const hid = `beat-${stage}`;
   return (
     <section className={`beat beat--${stage}`} id={id} data-stage-block={stage} aria-labelledby={hid}>
+      <span className="eyebrow">Paso {STEP[stage]} de 3 · {TASK[stage]}</span>
       <h2 id={hid}>{title}</h2>
       {children}
-      {scene && <div className="beat-scene"><TerritoryScene stage={stage} lod="far" /></div>}
+      {scene && <div className="beat-scene"><TerritoryScene stage={stage} /></div>}
     </section>
   );
 }
 
+const STEP = { gap: 1, discovery: 2, action: 3 };
+const TASK = { gap: "Elegí tu zona", discovery: "Encontrá posibles clientes", action: "Decidí a quién llamar" };
+
 // Ejemplos de la demo (comercios inventados).
 const CARTERA = [DIC.find((d) => d.st === "cli")!, DIC.filter((d) => d.st === "cli")[7], DIC.find((d) => d.st === "in")!];
-const ACCIONES = [
-  { tag: "Contactar", k: "prio" as const, name: TOP[0].name, why: "Primero en la lista de prioridades" },
-  { tag: "Nuevo comercio identificado", k: "alta" as const, name: NO_CLIENTES.find((d) => d.alta)!.name, why: "Apareció en Google Maps desde el último relevamiento" },
-  { tag: "Revisar cliente sin compras", k: "in" as const, name: DIC.filter((d) => d.st === "in")[1].name, why: "Sin compras hace más de 60 días" },
-];
+
 const IDENTIFICADOS = DIC.filter((d) => !d.baja).length;          // 121
 const CLIENTES_EN_MAPA = DIC.filter((d) => d.st !== "no").length; // 45
 
@@ -86,9 +86,9 @@ export function Story() {
   return (
     <div className="story wrap" ref={ref}>
       <section className="beat beat--hero" id="inicio" data-stage-block="known" aria-labelledby="hero-title">
-        <span className="eyebrow">Para distribuidoras</span>
+        <span className="eyebrow">Para distribuidoras mayoristas</span>
         <h1 id="hero-title">Cada comercio de tu zona, a la vista</h1>
-        <p className="lead">Atalaya ayuda a las distribuidoras mayoristas a conocer su mercado, encontrar nuevos clientes y organizar las oportunidades de su equipo comercial.</p>
+        <p className="lead">Atalaya es un mapa que te muestra qué comercios de tu zona todavía no te compran. Compara tu lista de clientes con los comercios que figuran en Google Maps y te ayuda a decidir a quién llamar primero.</p>
         <div className="ctas">
           <a className="btn btn--primary" href={L.how}>Cómo funciona</a>
           <a className="btn btn--secondary" href={L.demo}>Ver demo</a>
@@ -98,14 +98,14 @@ export function Story() {
       {/* el barrio: fijo al costado en escritorio; en móvil, debajo de la portada */}
       <div className="story-visual">
         <div className="story-sticky">
-          <TerritoryScene stage={wide ? active : "known"} lod={wide ? "mid" : "far"} />
+          <TerritoryScene stage={wide ? active : "known"} />
         </div>
       </div>
 
       <Beat id="como-funciona" stage="gap" title="El mercado no termina en la lista de clientes." scene={!wide}>
-        <p>En una misma zona hay comercios que ya compran, otros que nunca fueron contactados y clientes que dejaron de comprar.</p>
+        <p>Elegí una zona y el tipo de comercio al que querés vender. Compartí tu lista de clientes para que Atalaya los ubique en el mapa.</p>
         <div className="story-card">
-          <p className="story-card-h">Tu cartera</p>
+          <p className="story-card-h">Tu lista de clientes · Datos inventados</p>
           <ul className="mini-list">
             {CARTERA.map((d) => (
               <li key={d.id}><Swatch k={d.st === "in" ? "in" : "known"} /><b>{d.name}</b><span>{d.st === "in" ? "Sin compras hace más de 60 días" : "Te compra"}</span></li>
@@ -116,32 +116,32 @@ export function Story() {
       </Beat>
 
       <Beat stage="discovery" title="¿Cuántos comercios todavía no te compran?" scene={!wide}>
-        <p>Atalaya cruza la lista de clientes con los comercios del rubro identificados en la zona. Así aparecen nuevas oportunidades y clientes que requieren atención.</p>
+        <p>Imaginá que vendés herramientas en Córdoba. Atalaya encuentra {IDENTIFICADOS} ferreterías en Google Maps. De esas, {CLIENTES_EN_MAPA} están en tu lista. Las otras {NO_CLIENTES.length} son posibles clientes.</p>
         <div className="story-card metric">
           <p className="metric-main"><b>{NO_CLIENTES.length}</b><span><Swatch k="opp" />comercios fuera de tu cartera</span></p>
           <p className="metric-sub"><span><b>{IDENTIFICADOS}</b> comercios identificados</span><span><b>{CLIENTES_EN_MAPA}</b> clientes identificados en el mapa</span></p>
-          <p className="story-card-foot">Ejemplo ilustrativo. Los resultados dependen de la cobertura de las fuentes y de la información comercial disponible.</p>
+          <p className="story-card-foot">Ejemplo ilustrativo con datos inventados. El resultado depende de tu lista y de los comercios que figuran en Google Maps.</p>
         </div>
       </Beat>
 
       <Beat stage="action" title="Cada oportunidad, con un próximo paso." scene={!wide}>
-        <p>Las oportunidades se ordenan por zona, prioridad y responsable comercial. El equipo sabe a quién contactar y qué seguimientos tiene pendientes.</p>
-        <ul className="story-card actions" aria-label="Próximos pasos de ejemplo">
-          {ACCIONES.map((a) => (
-            <li key={a.tag}><Swatch k={a.k} /><span><span className="action-tag">{a.tag}</span><b>{a.name}</b><span className="action-why">{a.why}</span></span></li>
-          ))}
-        </ul>
+        <p>Atalaya ordena los comercios según cuánto podrían comprarte y qué tan fácil es contactarlos. Vos elegís por dónde empezar.</p>
+        <div className="story-card">
+          <p className="story-card-h">Primero en tu lista · Datos inventados</p>
+          <strong>{TOP[0].name}</strong>
+          <p className="story-card-foot">Tiene celular y todavía no te compra. Podés escribirle por WhatsApp para ofrecerle tu catálogo.</p>
+        </div>
       </Beat>
 
       <section className="beat beat--resolved" data-stage-block="resolved" aria-labelledby="beat-resolved">
         <h2 id="beat-resolved">El territorio es el mismo. La manera de verlo, no.</h2>
-        <p>Más claridad sobre el mercado y nuevas oportunidades para trabajar con el equipo comercial.</p>
+        <p>Empezaste con tu lista de clientes. Ahora también sabés a qué comercios podés ofrecerles tus productos.</p>
       </section>
 
       <section className="beat beat--close" id="empezar" data-stage-block="resolved" aria-labelledby="close-title">
         <div className="close-box">
           <h2 id="close-title">¿Cuántos comercios de tu zona todavía no te compran?</h2>
-          <p>Elegimos una zona y un rubro, cruzamos tu cartera con los comercios identificados y te mostramos el resultado.</p>
+          <p>Contanos dónde vendés y a qué tipo de comercio querés llegar.</p>
           <div className="close-act">
             <div className="ctas">
               <a className="btn btn--primary" href={L.contact}>Quiero conocer mi zona</a>
