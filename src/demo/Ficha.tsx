@@ -39,18 +39,18 @@ export function Ficha() {
         initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.22, ease: EASE }}>
         <h3>{d.name}</h3>
         <div className="ficha-badges">
-          {d.baja ? <Badge tone="muted">Ya no figura en Maps</Badge>
+          {d.baja ? <Badge tone="muted">Ya no figura en Google Maps</Badge>
             : d.st === "cli" ? <Badge tone="client">Cliente</Badge>
               : d.st === "in" ? <Badge tone="muted">Cliente sin compras hace más de 60 días</Badge>
                 : <Badge tone="opp">No te compra</Badge>}
-          {d.alta && <Badge tone="new">Nuevo en Maps este mes</Badge>}
+          {d.alta && <Badge tone="new">Nuevo en Google Maps este mes</Badge>}
         </div>
         <dl className="facts">
           <div><dt>Vendedor</dt><dd>{v.n} · zona {v.z}</dd></div>
           <div><dt>Distancia al centro</dt><dd>{d.km.replace(".", ",")} km</dd></div>
           <div><dt>Teléfono (inventado)</dt><dd>{d.phone}</dd></div>
-          <div><dt>Presencia digital</dt><dd>{WEB[d.web].l}</dd></div>
-          <div><dt>Rating</dt><dd>{fmt(d.rating)} ★</dd></div>
+          <div><dt>Sitio web</dt><dd>{WEB[d.web].l}</dd></div>
+          <div><dt>Calificación</dt><dd>{fmt(d.rating)} ★</dd></div>
           <div><dt>Reseñas</dt><dd>{d.rev}</dd></div>
         </dl>
         {prospecto ? (
@@ -72,8 +72,8 @@ export function Ficha() {
           </>
         ) : (
           <p className="small ficha-info">
-            {d.baja ? "Estaba en el relevamiento de noviembre y no figura en el de diciembre. Conviene confirmar si cerró, se mudó o cambió de nombre."
-              : d.st === "in" ? "Te compraba y no registra compras desde antes del 15 de octubre. Vale una visita antes de perderlo."
+            {d.baja ? "En noviembre figuraba en Google Maps. En diciembre ya no figura en Google Maps. Llamalo para confirmar sus datos."
+              : d.st === "in" ? "Hace más de 60 días que no te compra. Podés preguntarle si necesita reponer algún producto."
                 : "Ya es cliente tuyo. Tocá un punto amarillo para ver un comercio que todavía no te compra."}
           </p>
         )}

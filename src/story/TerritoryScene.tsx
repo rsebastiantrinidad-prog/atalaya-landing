@@ -1,40 +1,21 @@
-import { NO_CLIENTES, TOP } from "../data/demo";
+import { useState } from "react";
+import { BY_ID } from "../data/demo";
+import { firstSample, PlanMap } from "../demo/PlanMap";
 
-export type StoryStage = "known" | "gap" | "discovery" | "action" | "resolved";
-
-const captions = {
-  known: "Ferreterías en Córdoba",
-  gap: "Tu zona de venta en Córdoba",
-  discovery: NO_CLIENTES.length + " ferreterías fuera de tu lista",
-  action: TOP[0].name,
-  resolved: "Tu próximo contacto en Córdoba",
-};
-
-export function TerritoryScene({ stage }: { stage: StoryStage }) {
+export function TerritoryScene() {
+  const [selected, select] = useState(firstSample.id);
+  const shop = BY_ID[selected];
   return (
     <figure className="territory-fig">
-      <div className="territory" data-stage={stage}>
-        <iframe
-          title={"Google Maps · " + captions[stage]}
-          src="https://www.google.com/maps?q=-31.4167,-64.1850&z=15&hl=es&output=embed"
-          loading={stage === "known" ? "eager" : "lazy"}
-          referrerPolicy="strict-origin-when-cross-origin"
-        />
-      </div>
-      <figcaption className="territory-cap">
-        <strong>{captions[stage]}</strong>
-        <span>El punto marca una ubicación de ejemplo. Los datos comerciales son inventados.</span>
+      <PlanMap mode="example" sel={selected} onPick={select} label="Ferreterías de ejemplo en Córdoba" />
+      <figcaption>
+        <div className="map-counts">
+          <span><i className="dot dot--client" />Ya te compra</span>
+          <span><i className="dot dot--opp" />Todavía no te compra</span>
+        </div>
+        <p aria-live="polite"><strong>{shop.name}</strong> · {shop.st === "no" ? "Posible cliente" : "Cliente"}</p>
+        <p className="small">Tocá un punto para ver la ferretería. Vista fija de Córdoba con datos inventados. Mostramos 15 comercios de ejemplo.</p>
       </figcaption>
     </figure>
-  );
-}
-
-export function Swatch({ k }: { k: "known" | "opp" | "in" }) {
-  return (
-    <svg className="sw" width="22" height="22" viewBox="-11 -11 22 22" aria-hidden="true">
-      {k === "known" && <circle r={6} fill="var(--client)" />}
-      {k === "opp" && <path d="M0 -7 L7 0 L0 7 L-7 0 Z" fill="var(--opportunity)" />}
-      {k === "in" && <circle r={5} fill="none" stroke="var(--inactive)" strokeWidth={2} />}
-    </svg>
   );
 }

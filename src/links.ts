@@ -3,9 +3,7 @@
 
 export type Page = "home" | "demo";
 
-// PENDIENTE: todavía no hay un canal de contacto real (formulario, WhatsApp o mail).
-// Hasta tenerlo, "Conocer mi zona" lleva al cierre de la landing, donde se explica cómo empezamos.
-const CONTACT = "#empezar";
+const CONTACT = "https://wa.me/5493513294903?text=" + encodeURIComponent("Hola, quiero más información sobre Atalaya para mi zona.");
 
 export function links(page: Page) {
   const home = page === "home" ? "" : "../";
@@ -13,6 +11,6 @@ export function links(page: Page) {
     home: page === "home" ? "#inicio" : "../",
     how: `${home}#como-funciona`,
     demo: page === "home" ? "demo/" : "./",
-    contact: `${home}${CONTACT}`,
+    contact: CONTACT,
   };
 }

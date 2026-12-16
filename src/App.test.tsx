@@ -1,54 +1,48 @@
-import { render, screen } from "@testing-library/react";
-
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { App } from "./App";
 
 describe("landing", () => {
-  it("la portada dice qué es Atalaya y para quién, con sus dos accesos", () => {
+  it("explica qué hace Atalaya para proveedores y distribuidoras", () => {
     render(<App />);
     expect(screen.getByRole("heading", { level: 1, name: "Cada comercio de tu zona, a la vista" })).toBeInTheDocument();
-    expect(screen.getByText(/Atalaya es un mapa/)).toBeInTheDocument();
+    expect(screen.getByText(/Atalaya te muestra en un mapa/)).toBeInTheDocument();
+    expect(screen.getByText("Para distribuidoras y proveedores")).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: "Cómo funciona" })[0]).toHaveAttribute("href", "#como-funciona");
     expect(screen.getAllByRole("link", { name: "Ver demo" })[0]).toHaveAttribute("href", "demo/");
   });
 
-  it("cuenta la historia en orden y termina en el cierre", () => {
+  it("agrupa tres pasos y ofrece contacto por WhatsApp", () => {
     render(<App />);
-    const titles = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
-    expect(screen.getAllByText(/^Paso [123] de 3/).map(el => el.textContent)).toEqual([
-      "Paso 1 de 3 · Elegí tu zona",
-      "Paso 2 de 3 · Encontrá posibles clientes",
-      "Paso 3 de 3 · Decidí a quién llamar",
+    expect(screen.getAllByRole("heading", { level: 3 }).map(h => h.textContent)).toEqual([
+      "Elegí dónde vender", "Encontrá posibles clientes", "Decidí a quién llamar",
     ]);
-    expect(titles).toEqual([
-      "El mercado no termina en la lista de clientes.",
-      "¿Cuántos comercios todavía no te compran?",
-      "Cada oportunidad, con un próximo paso.",
-      "El territorio es el mismo. La manera de verlo, no.",
-      "¿Cuántos comercios de tu zona todavía no te compran?",
-    ]);
-    expect(screen.getAllByRole("link", { name: "Quiero conocer mi zona" }).length).toBeGreaterThan(0);
-    expect(screen.getAllByRole("link", { name: "Ver la demo" })[0]).toHaveAttribute("href", "demo/");
+    const contact = screen.getByRole("link", { name: /por WhatsApp/ });
+    expect(contact.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/5493513294903\?text=/);
+    expect(screen.getByRole("link", { name: "Ver la demo" })).toHaveAttribute("href", "demo/");
   });
 
-  it("muestra las cifras del ejemplo y aclara que es ilustrativo", () => {
+  it("aclara que las cifras son un ejemplo", () => {
     render(<App />);
-    expect(screen.getByText("76")).toBeInTheDocument();
-    expect(screen.getByText("comercios fuera de tu cartera")).toBeInTheDocument();
+    expect(screen.getByText(/De las 121 ferreterías del ejemplo, 45/)).toBeInTheDocument();
+    expect(screen.getByText("76 posibles clientes")).toBeInTheDocument();
     expect(screen.getByText(/Ejemplo ilustrativo con datos inventados/)).toBeInTheDocument();
   });
 
-  it("no incrusta la demo ni promete aperturas o cierres", () => {
+  it("usa lenguaje cotidiano y mantiene la demo aparte", () => {
     const { container } = render(<App />);
     expect(screen.queryByRole("tab")).toBeNull();
-    const text = container.textContent ?? "";
-    expect(text).not.toMatch(/\b(abrió|cerró|ya no aparece)\b/i);
-    expect(text).not.toMatch(/Radar de Leads|Driven By People/);
+    expect(container.textContent).not.toMatch(/mercado|cartera|abrió|cerró|ya no aparece|Radar de Leads|Driven By People/i);
   });
 
-  it("en móvil cada momento trae su barrio en su etapa", () => {
-    const { container } = render(<App />);
-    const stages = [...container.querySelectorAll(".territory")].map((t) => t.getAttribute("data-stage"));
-    expect(screen.getAllByTitle(/^Google Maps/)).toHaveLength(4);
-    expect(stages).toEqual(["known", "gap", "discovery", "action"]);
+  it("muestra los comercios de ejemplo sobre Google Maps y permite elegirlos", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const map = screen.getByRole("group", { name: /Ferreterías de ejemplo/ });
+    expect(within(map).getByTitle(/Google Maps/).getAttribute("src")).toContain("www.google.com/maps");
+    const pins = within(map).getAllByRole("button");
+    expect(pins).toHaveLength(15);
+    await user.click(pins[0]);
+    expect(screen.getByText(pins[0].title)).toBeInTheDocument();
   });
 });

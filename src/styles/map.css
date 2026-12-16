@@ -1,0 +1,24 @@
+.map-base { position: relative; background: var(--surface-muted); isolation: isolate; padding: 56px 8px 54px; }
+.map-base iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: -1; }
+.map-grid { display: grid; position: relative; }
+.map-base::before { content: ""; position: absolute; inset: 44px 0 22px; }
+.map-marker { padding: 0; border: none; display: grid; place-items: center; background: transparent; cursor: pointer; min-height: 44px; }
+.marker { flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--client); border: 2px solid var(--surface-card); box-shadow: 0 1px 4px var(--ink-muted); }
+.marker-no { background: var(--opportunity); border-radius: 4px; rotate: 45deg; }
+.marker-in { background: var(--inactive); }
+.marker-removed { width: 28px; height: 28px; color: var(--surface-card); background: var(--ink); font: 700 15px var(--font-display); }
+.marker-new { outline: 2px dashed var(--opportunity-ink); outline-offset: 2px; }
+.map-marker:is(:hover, :focus-visible, [aria-pressed=true]) :is(.pin-single .marker, .pin-set) { box-shadow: 0 0 0 3px var(--ink), 0 0 0 5px var(--surface-card); }
+.map-group { position: absolute; inset: 56px 8px auto; padding: 8px; background: var(--surface-card); box-shadow: var(--shadow-lift); border-radius: var(--r-md); max-height: calc(100% - 112px); overflow: auto; }
+.map-group button { display: flex; gap: 12px; align-items: center; background: transparent; border: none; color: var(--ink); text-align: left; min-height: 44px; width: 100%; cursor: pointer; }
+.map-group button:hover { background: var(--surface-muted); }
+.map-picker { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; font-weight: 600; font-size: .95rem; padding: 10px 0; background: var(--surface); }
+.map-picker select { width: 100%; min-width: 0; color: var(--ink); background: var(--surface-card); min-height: 44px; border: 1px solid var(--border); border-radius: var(--r-sm); font: inherit; }
+
+.map-counts .dot--opp, .keys .dot--opp { rotate: 45deg; border-radius: 2px; }
+.territory-fig [aria-live] { margin: 8px 0 0; }
+
+.pin-set { display: flex; align-items: center; justify-content: center; border-radius: 16px; padding: 2px; background: var(--surface-card); box-shadow: 0 1px 4px var(--ink-muted); }
+.pin-set .marker { width: 12px; height: 12px; box-shadow: none; border-width: 1px; }
+.pin-set .marker-new { outline-offset: 0; }
+.pin-set .marker-no { border-radius: 3px; }

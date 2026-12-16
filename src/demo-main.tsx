@@ -1,7 +1,6 @@
 import "@fontsource-variable/source-sans-3";
 import "@fontsource-variable/dm-sans";
 import "./styles/base.css";
-import "./styles/iso.css";
 import "./styles/sections.css";
 import "./styles/demo.css";
 

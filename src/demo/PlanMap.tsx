@@ -1,79 +1,111 @@
-// Plano esquemático (vista desde arriba) del mismo barrio inventado. Más fácil de leer para comparar
-// grupos que la vista isométrica, y con el mismo lugar para cada comercio.
+import { useEffect, useRef, useState } from "react";
+import { BAJAS, DIC, WEB, type Comercio } from "../data/demo";
+import "../styles/map.css";
 
-import { memo } from "react";
-
-import { ALL, BAJAS, DIC, VEND, WEB, type Comercio } from "../data/demo";
-import { BLOCK, LOT_OF, N, SPAN, STREET } from "../iso/city";
-
-export type PlanMode = "cartera" | "web" | "altas";
-
-const FILL = { cli: "#31796F", in: "#687887", no: "#E9B44C" } as const;
-const PAD = 7;
-
-function at(id: number): [number, number] {
-  const l = LOT_OF.get(id)!;
-  return [l.x + l.w / 2, l.y + l.d / 2];
-}
+export type PlanMode = "cartera" | "web" | "altas" | "example";
 
 interface Props {
   mode: PlanMode;
-  vend: number;
+  vend?: number;
   sel: number;
   onPick: (id: number) => void;
   label: string;
 }
 
-export const PlanMap = memo(function PlanMap({ mode, vend, sel, onPick, label }: Props) {
-  const list: Comercio[] = mode === "altas" ? [...DIC, ...BAJAS] : DIC;
-  const selected = ALL.find((d) => d.id === sel);
-  // norte arriba, sur abajo; este y oeste en vertical para no tapar las manzanas
-  const zones: [string, number, number, number][] = [
-    [`${VEND[0].z} · ${VEND[0].n}`, SPAN / 2, -PAD + 4.4, 0],
-    [`${VEND[1].z} · ${VEND[1].n}`, SPAN + PAD - 4.2, SPAN / 2, 90],
-    [`${VEND[2].z} · ${VEND[2].n}`, SPAN / 2, SPAN + PAD - 2.4, 0],
-    [`${VEND[3].z} · ${VEND[3].n}`, -PAD + 4.2, SPAN / 2, -90],
-  ];
+// Los datos tienen coordenadas ficticias. Asignamos la celda libre más cercana
+// para que cada botón tenga 44 px y no tape a otro. En móvil se agrupan por zona.
+function positions(list: Comercio[], cols: number, rows: number) {
+  const cells = Array.from({ length: cols * rows }, (_, i) => ({
+    col: i % cols, row: Math.floor(i / cols), shops: [] as Comercio[],
+  }));
+  const capacity = Math.ceil(list.length / cells.length);
+  for (const d of list) {
+    const x = (d.x / 200 + .5) * cols - .5;
+    const y = (d.y / 200 + .5) * rows - .5;
+    let best = Infinity, target = cells[0];
+    for (const cell of cells) {
+      if (cell.shops.length === capacity) continue;
+      const distance = (cell.col - x) ** 2 + (cell.row - y) ** 2 + cell.shops.length * 2;
+      if (distance < best) { best = distance; target = cell; }
+    }
+    target.shops.push(d);
+  }
+  return cells.filter(cell => cell.shops.length);
+}
+
+function marker(d: Comercio, mode: PlanMode) {
+  const kind = d.baja ? "removed" : mode === "web" ? "web" : d.st;
+  const isNew = d.alta && mode !== "example" && mode !== "web";
+  return <i aria-hidden="true" key={d.id} className={"marker marker-" + kind + (isNew ? " marker-new" : "")}
+    style={{ backgroundColor: kind === "web" ? WEB[d.web].c : undefined }}>{d.baja ? "×" : null}</i>;
+}
+
+const sample = [...DIC.filter(d => d.st === "cli").slice(0, 6), ...DIC.filter(d => d.st === "no").slice(0, 9)];
+const changes = [...DIC.filter(d => d.alta), ...BAJAS];
+
+export function PlanMap({ mode, vend = -1, sel, onPick, label }: Props) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(264);
+  const example = mode === "example";
+  const [group, setGroup] = useState<Comercio[]>([]);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => setGroup([]), [width, mode, vend]);
+  const cols = Math.max(1, Math.floor(width / 44));
+  const rows = example ? 6 : mode === "altas" ? 7 : Math.min(11, Math.ceil(DIC.length / cols));
+  const list = example ? sample : mode === "altas" ? changes : DIC;
+  const cells = positions(list, cols, rows);
+  const visible = list.filter(d => vend < 0 || d.vend === vend);
+  const pick = (id: number) => { setGroup([]); onPick(id); };
   return (
-    <svg className="plan" viewBox={`${-PAD} ${-PAD} ${SPAN + PAD * 2} ${SPAN + PAD * 2}`} role="img" aria-label={label}>
-      <rect x={-PAD} y={-PAD} width={SPAN + PAD * 2} height={SPAN + PAD * 2} rx={3} fill="#E4EBEA" />
-      <rect x={-1.5} y={-1.5} width={SPAN + 3} height={SPAN + 3} rx={2} fill="#C9D6D4" />
-      {Array.from({ length: N * N }, (_, k) => {
-        const bi = Math.floor(k / N), bj = k % N;
-        const plaza = bi === 2 && bj === 2;
-        return <rect key={k} x={bi * (BLOCK + STREET)} y={bj * (BLOCK + STREET)} width={BLOCK} height={BLOCK} rx={1.4} fill={plaza ? "#C6D9C2" : "#F6F4EE"} />;
-      })}
-      {/* cuadrantes de cada vendedor */}
-      <g className="plan-zones" aria-hidden="true">
-        <path d={`M0 0 L${SPAN} ${SPAN} M${SPAN} 0 L0 ${SPAN}`} stroke="#243B53" strokeOpacity={0.12} strokeWidth={0.35} strokeDasharray="1 1.2" />
-        {zones.map(([t, x, y, rot], i) => (
-          <text key={i} x={x} y={y} transform={rot ? `rotate(${rot} ${x} ${y})` : undefined} textAnchor="middle" dominantBaseline="middle" fontSize={2.6} fontWeight={vend === i ? 800 : 600} fill={vend === i ? "#243B53" : "#526577"}>{t}</text>
-        ))}
-      </g>
-      {list.map((d) => {
-        const [x, y] = at(d.id);
-        const faded = (vend >= 0 && d.vend !== vend) || (mode === "altas" && !d.alta && !d.baja);
-        if (mode === "altas" && d.baja) {
-          return (
-            <g key={d.id} className="plan-pt" onClick={() => onPick(d.id)} opacity={faded ? 0.25 : 1}>
-              <circle cx={x} cy={y} r={2.4} fill="transparent" />
-              <path d={`M${x - 1.1} ${y - 1.1}l2.2 2.2m0-2.2l-2.2 2.2`} stroke="#526577" strokeWidth={0.6} strokeLinecap="round" />
-            </g>
-          );
-        }
-        const fill = mode === "web" ? WEB[d.web].c : FILL[d.st];
-        return (
-          <g key={d.id} className="plan-pt" onClick={() => onPick(d.id)} opacity={faded ? 0.2 : 1}>
-            <circle cx={x} cy={y} r={2.4} fill="transparent" />
-            {d.alta && mode !== "web" && <circle cx={x} cy={y} r={2.1} fill="none" stroke="#C9922C" strokeWidth={0.4} strokeDasharray="0.8 0.6" />}
-            <circle cx={x} cy={y} r={mode === "altas" && d.alta ? 1.35 : 1.15} fill={fill} stroke="#FFFFFF" strokeWidth={0.35} />
-          </g>
-        );
-      })}
-      {selected && (() => {
-        const [x, y] = at(selected.id);
-        return <circle cx={x} cy={y} r={2.5} fill="none" stroke="#243B53" strokeWidth={0.55} pointerEvents="none" />;
-      })()}
-    </svg>
+    <div className="shop-map" role="group" aria-label={label}>
+      <div className="map-base">
+        <iframe title="Google Maps · Centro de Córdoba" tabIndex={-1}
+          src="https://www.google.com/maps?ll=-31.4167,-64.1850&z=14&hl=es&output=embed"
+          referrerPolicy="strict-origin-when-cross-origin" />
+        <div className="map-grid" inert={group.length > 0} ref={ref} style={{ gridTemplateColumns: "repeat(" + cols + ", 1fr)", gridTemplateRows: "repeat(" + rows + ", 44px)" }}>
+          {cells.map(({ col, row, shops }) => {
+            const items = shops.filter(d => vend < 0 || d.vend === vend);
+            if (!items.length) return null;
+            const d = items[0];
+            const multiple = items.length > 1;
+            const active = items.some(item => item.id === sel);
+            const title = multiple ? "Ver " + items.length + " ferreterías juntas" : d.name;
+            return (
+              <button key={row + "-" + col} type="button" className="map-marker"
+                aria-label={title} title={title} aria-pressed={active}
+                style={{ gridColumn: col + 1, gridRow: row + 1 }}
+                onClick={() => multiple ? setGroup(items) : pick(d.id)}>
+                <span className={multiple ? "pin-set" : "pin-single"}
+                  style={{ translate: (d.id * 7 % 11 - 5) + "px " + (d.id * 11 % 15 - 7) + "px" }}>
+                  {items.map(item => marker(item, mode))}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        {group.length > 0 && (
+          <div className="map-group">
+            <button type="button" autoFocus onClick={() => setGroup([])}>Volver al mapa</button>
+            {group.map(d => <button type="button" key={d.id} onClick={() => pick(d.id)}>{marker(d, mode)}{d.name}</button>)}
+          </div>
+        )}
+      </div>
+      {!example && (
+        <label className="map-picker">Elegí una ferretería para ver su ficha
+          <select value={visible.some(d => d.id === sel) ? sel : ""} onChange={e => pick(+e.target.value)}>
+            <option disabled value="">Seleccioná un comercio</option>
+            {visible.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
+          </select>
+        </label>
+      )}
+    </div>
   );
-});
+}
+
+export const firstSample = sample[6];

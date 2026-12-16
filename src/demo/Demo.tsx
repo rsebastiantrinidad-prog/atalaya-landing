@@ -1,5 +1,5 @@
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import { useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 
 import { BAJAS, BY_ID, COLS, DIC, NOT_IN_MAP, THEMES, TOP, VEND, WEB, fmt, type Web } from "../data/demo";
 import { useDemo, type Tab } from "../state";
@@ -8,7 +8,7 @@ import { Ficha } from "./Ficha";
 import { PlanMap, type PlanMode } from "./PlanMap";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const TABS: [Tab, string][] = [["terr", "Territorio"], ["visit", "A quién visitar"], ["ab", "Altas y bajas"], ["seg", "Seguimiento"], ["rubro", "El rubro"]];
+const TABS: [Tab, string][] = [["terr", "Mapa"], ["visit", "A quién visitar"], ["ab", "Cambios en Google Maps"], ["seg", "Seguimiento"], ["rubro", "Opiniones de clientes"]];
 
 function VendSelect({ id, value, onChange }: { id: string; value: number; onChange: (v: number) => void }) {
   return (
@@ -26,12 +26,21 @@ function Territorio({ vend, setVend }: { vend: number; setVend: (v: number) => v
   const { sel, select } = useDemo();
   const [mode, setMode] = useState<PlanMode>("cartera");
   const [open, setOpen] = useState(false);
-  const sub = DIC.filter((d) => vend < 0 || d.vend === vend);
-  const n = sub.length, c = sub.filter((d) => d.st !== "no").length, i = sub.filter((d) => d.st === "in").length;
-  const kpis: [string, number, string][] = [["", n, "comercios en la zona"], ["client", c, "te compran"], ["opp", n - c, "todavía no te compran"], ["muted", i, "dejaron de comprar"]];
+  const sub = useMemo(() => DIC.filter(d => vend < 0 || d.vend === vend), [vend]);
+  const pick = (id: number) => {
+    select(id);
+    if (window.matchMedia("(max-width: 980px)").matches) {
+      document.getElementById("map-detail")?.scrollIntoView({ block: "start" });
+    }
+  };
+  const n = sub.length, c = sub.filter((d) => d.st !== "no").length;
+  useEffect(() => {
+    if (!sub.some(d => d.id === sel) && sub.length) select(sub[0].id);
+  }, [sub, sel, select]);
+  const kpis: [string, number, string][] = [["", n, "comercios en la zona"], ["client", c, "ya son clientes"], ["opp", n - c, "todavía no te compran"]];
   return (
     <>
-      <div className="kpis">
+      <div className="kpis" aria-live="polite">
         {kpis.map(([tone, v, l]) => (
           <div key={l} className={`kpi${tone ? ` kpi--${tone}` : ""}`}>
             <motion.b key={`${l}-${v}`} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>{v}</motion.b>
@@ -41,37 +50,38 @@ function Territorio({ vend, setVend }: { vend: number; setVend: (v: number) => v
       </div>
       <div className="split">
         <div>
-          <div className="cover">
-            <p><b>45 de tus 50 clientes</b> aparecen en Google Maps (90%).{" "}
-              <button type="button" className="linkbtn" aria-expanded={open} onClick={() => setOpen((v) => !v)}>{open ? "Ocultar" : "Ver los 5 que no aparecen"}</button>
-            </p>
-            <AnimatePresence initial={false}>
-              {open && (
-                <motion.ul initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22 }}>
-                  {NOT_IN_MAP.map((nm) => <li key={nm}>{nm}{nm === BAJAS[0].name ? " · estaba en noviembre, ya no figura" : ""}</li>)}
-                </motion.ul>
-              )}
-            </AnimatePresence>
-          </div>
           <div className="ctrl">
-            <div className="seg" role="group" aria-label="Qué mostrar en el plano">
-              {([["cartera", "Tu cartera"], ["web", "Presencia digital"]] as const).map(([k, l]) => (
+            <div className="seg" role="group" aria-label="Qué mostrar en el mapa">
+              {([["cartera", "Tus clientes"], ["web", "Sitio web"]] as const).map(([k, l]) => (
                 <button key={k} type="button" className="chip" aria-pressed={mode === k} onClick={() => setMode(k)}>{l}</button>
               ))}
             </div>
             <VendSelect id="vend-terr" value={vend} onChange={setVend} />
           </div>
           <div className="planbox">
-            <PlanMap mode={mode} vend={vend} sel={sel} onPick={select} label="Plano esquemático de la zona con los comercios de la demo. La lista accesible está en la pestaña A quién visitar." />
+            <PlanMap mode={mode} vend={vend} sel={sel} onPick={pick} label="Mapa de ferreterías de Córdoba con datos inventados" />
           </div>
           <div className="keys">
             {mode === "web"
               ? (Object.entries(WEB) as [Web, { l: string; c: string }][]).map(([k, w]) => <span key={k}><i className="dot" style={{ background: w.c }} />{w.l} ({sub.filter((d) => d.web === k).length})</span>)
-              : <><span><i className="dot dot--client" />Cliente</span><span><i className="dot dot--opp" />No te compra</span><span><i className="dot dot--muted" />Sin compras hace más de 60 días</span><span><i className="dot dot--new" />Nuevo en Maps</span></>}
+              : <><span><i className="dot dot--client" />Cliente</span><span><i className="dot dot--opp" />No te compra</span><span><i className="dot dot--muted" />Sin compras hace más de 60 días</span><span><i className="dot dot--new" />Nuevo en Google Maps</span></>}
           </div>
-          <p className="small plan-note">Plano esquemático del barrio de la demo: no es un mapa real.</p>
+          <p className="small plan-note">Vista fija de Google Maps con ubicaciones inventadas. Si hay varios puntos juntos, tocalos para elegir una ferretería.</p>
+          <div className="cover">
+            <p><b>45 de tus 50 clientes</b> figuran en Google Maps.{" "}
+              <button type="button" className="linkbtn" aria-expanded={open} onClick={() => setOpen((v) => !v)}>{open ? "Ocultar" : "Ver los otros 5"}</button>
+            </p>
+            <p><b>{DIC.filter(d => d.alta).length}</b> <span>nuevos en Google Maps desde el último relevamiento</span></p>
+            <AnimatePresence initial={false}>
+              {open && (
+                <motion.ul initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22 }}>
+                  {NOT_IN_MAP.map((nm) => <li key={nm}>{nm}{nm === BAJAS[0].name ? " · ya no figura en Google Maps" : ""}</li>)}
+                </motion.ul>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
-        <Ficha />
+        <div id="map-detail"><Ficha /></div>
       </div>
     </>
   );
@@ -93,7 +103,7 @@ function Visitar({ vend, setVend }: { vend: number; setVend: (v: number) => void
   };
   return (
     <>
-      <p className="visit-intro" aria-live="polite">Los <b>{rows.length}</b> comercios que no te compran, ordenados por prioridad de visita. Tocá uno para ver su ficha.</p>
+      <p className="visit-intro" aria-live="polite"><b>{rows.length}</b> comercios todavía no te compran. Primero ves los que podrían comprarte más y son más fáciles de contactar. Tocá uno para ver su ficha.</p>
       <div className="ctrl">
         <VendSelect id="vend-visit" value={vend} onChange={setVend} />
         <label className="check"><input type="checkbox" checked={conCel} onChange={(e) => setConCel(e.target.checked)} />Solo con celular</label>
@@ -108,7 +118,7 @@ function Visitar({ vend, setVend }: { vend: number; setVend: (v: number) => void
               {rows.map((d) => (
                 <motion.li layout="position" key={d.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
                   <button type="button" className={`row${d.id === sel ? " row--on" : ""}`} onClick={() => pick(d.id)} aria-current={d.id === sel ? "true" : undefined}>
-                    <span className="row-name"><b>{d.name}</b>{d.alta && <Badge tone="new">Nuevo en Maps</Badge>}</span>
+                    <span className="row-name"><b>{d.name}</b>{d.alta && <Badge tone="new">Nuevo en Google Maps</Badge>}</span>
                     <span className="row-meta">{VEND[d.vend].n} · {WEB[d.web].l} · {fmt(d.rating)} ★ ({d.rev})</span>
                     <span className="row-prio"><span className="meter" aria-hidden="true"><i style={{ transform: `scaleX(${d.prio / 100})` }} /></span><b><span className="sr-only">Prioridad </span>{d.prio}</b></span>
                   </button>
@@ -126,7 +136,10 @@ function Visitar({ vend, setVend }: { vend: number; setVend: (v: number) => void
 
 function AltasBajas() {
   const { sel, select } = useDemo();
-  const al = DIC.filter((d) => d.alta);
+  const al = useMemo(() => DIC.filter(d => d.alta), []);
+  useEffect(() => {
+    if (!BY_ID[sel].alta && !BY_ID[sel].baja) select(al[0].id);
+  }, [al, sel, select]);
   const item = (id: number) => {
     const d = BY_ID[id];
     return (
@@ -139,22 +152,22 @@ function AltasBajas() {
   };
   return (
     <>
-      <p>Relevamiento del 14 de noviembre contra el del 14 de diciembre, misma zona y mismo rubro.</p>
+      <p>Comparamos qué ferreterías figuraban en Google Maps el 14 de noviembre y el 14 de diciembre.</p>
       <div className="split split--ab">
         <div className="ab">
           <div className="ab-group">
             <h3><b className="ab-n ab-n--opp">{al.length}</b>aparecieron en Google Maps</h3>
-            <p className="small">{al.filter((d) => d.st === "no").length} no son clientes: prospectos nuevos.</p>
+            <p className="small">{al.filter((d) => d.st === "no").length} todavía no te compran.</p>
             <ul>{al.map((d) => item(d.id))}</ul>
           </div>
           <div className="ab-group">
-            <h3><b className="ab-n">{BAJAS.length}</b>ya no figuran</h3>
-            <p className="small">{BAJAS.filter((d) => d.st === "cli").length} es cliente tuyo: conviene confirmar si cerró, se mudó o cambió de nombre.</p>
+            <h3><b className="ab-n">{BAJAS.length}</b>ya no figuran en Google Maps</h3>
+            <p className="small">{BAJAS.filter((d) => d.st === "cli").length} es cliente tuyo. Llamalo para confirmar sus datos.</p>
             <ul>{BAJAS.map((d) => item(d.id))}</ul>
           </div>
         </div>
         <div>
-          <div className="planbox"><PlanMap mode="altas" vend={-1} sel={sel} onPick={select} label="Plano con los comercios nuevos en Google Maps resaltados y los que ya no figuran marcados con una cruz" /></div>
+          <div className="planbox"><PlanMap mode="altas" vend={-1} sel={sel} onPick={select} label="Mapa con los comercios nuevos en Google Maps resaltados y los que ya no figuran marcados con una cruz" /></div>
           <div className="keys"><span><i className="dot dot--new" />Apareció</span><span><span className="x" aria-hidden="true">×</span>Ya no figura</span></div>
         </div>
       </div>
@@ -205,8 +218,8 @@ function Seguimiento() {
 function Rubro() {
   return (
     <>
-      <h3>Qué le duele al rubro, según sus propias reseñas</h3>
-      <p className="small">Ejemplo ilustrativo: temas, porcentajes y citas inventados. Con datos reales, cada tema sale de reseñas negativas clasificadas con IA y trae su cita textual.</p>
+      <h3>¿De qué se quejan los clientes de las ferreterías?</h3>
+      <p className="small">Agrupamos los comentarios por tema para que sepas qué problemas se repiten. Ejemplo con datos inventados.</p>
       <div className="split split--rubro">
         <div>
           {THEMES.map(([t, p, quote], i) => (
@@ -219,8 +232,7 @@ function Rubro() {
         </div>
         <div className="ficha card">
           <h3>Cómo lo usa tu vendedor</h3>
-          <p>Si la queja más repetida de las ferreterías de la zona es la falta de stock, tu vendedor no entra a hablar de precio: entra ofreciendo reposición en 48 horas. El argumento sale de lo que dicen los clientes del comercio, no de una corazonada.</p>
-          <p className="small" style={{ margin: 0 }}>También puede cruzarse con la inflación del rubro y la cantidad de locales con empleados por zona.</p>
+          <p>Si muchos clientes dicen que no encuentran lo que buscan, preguntale a la ferretería qué productos le faltan y contale cuándo podrías entregarlos.</p>
         </div>
       </div>
     </>
@@ -249,13 +261,9 @@ export function Demo() {
   return (
     <section className="band demo-band" id="demo" aria-labelledby="demo-title">
       <div className="wrap">
-        <Reveal className="section-head">
-          <span className="eyebrow">Demo</span>
-          <h2 id="demo-title">Probalo con una distribuidora de ejemplo</h2>
-          <p className="lead">Distribuidora Ferromax es inventada, igual que sus 121 ferreterías del centro de Córdoba, sus 50 clientes y sus cuatro vendedores. Tocá los puntos del plano, abrí una ficha y mové prospectos en el tablero.</p>
-        </Reveal>
+        <h2 className="sr-only" id="demo-title">Explorá las ferreterías de Córdoba</h2>
         <Reveal className="app card">
-          <div className="demobar"><span><i className="dot dot--opp" />Datos de demostración · Distribuidora Ferromax (demo)</span><span>Comercios, teléfonos y personas inventados</span></div>
+          <div className="demobar">Córdoba · Comercios, ubicaciones y teléfonos inventados</div>
           <div className="tabs" role="tablist" aria-label="Secciones de la demo" ref={tabsRef} onKeyDown={onKey}>
             {TABS.map(([k, l]) => (
               <button key={k} type="button" role="tab" id={`tab-${k}`} aria-controls={`p-${k}`} aria-selected={tab === k} tabIndex={tab === k ? 0 : -1} onClick={() => setTab(k)} className="tab">

@@ -1,7 +1,7 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
-import { NO_CLIENTES } from "./data/demo";
+import { DIC, NO_CLIENTES } from "./data/demo";
 import { DemoPage } from "./DemoPage";
 
 describe("página de la demo", () => {
@@ -12,11 +12,25 @@ describe("página de la demo", () => {
     expect(screen.getByText("nuevos en Google Maps desde el último relevamiento")).toBeInTheDocument();
   });
 
-  it("entrar a una calle lista sus ferreterías", async () => {
+  it("permite elegir cualquiera de las 121 ferreterías y ver su ficha", async () => {
     const user = userEvent.setup();
     render(<DemoPage />);
-    await user.click(screen.getByRole("button", { name: "Av. del Comercio" }));
-    expect(await screen.findByText(/ferreterías, \d+ todavía no te compran/)).toBeInTheDocument();
+    const picker = screen.getByRole("combobox", { name: /Elegí una ferretería/ });
+    expect(within(picker).getAllByRole("option")).toHaveLength(DIC.length + 1);
+    await user.selectOptions(picker, String(DIC[0].id));
+    expect(await screen.findByRole("article", { name: "Ficha de " + DIC[0].name })).toBeInTheDocument();
+    expect(screen.getByTitle(/Google Maps · Centro/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /por WhatsApp/ })).toHaveAttribute("href", expect.stringMatching(/^https:\/\/wa.me\/5493513294903\?/));
+  });
+
+  it("permite abrir un grupo y elegir una ferretería del mapa", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<DemoPage />);
+    await user.click(screen.getAllByRole("button", { name: /ferreterías juntas/ })[0]);
+    const shop = container.querySelectorAll(".map-group button")[1];
+    const name = shop.textContent;
+    await user.click(shop);
+    expect(await screen.findByRole("article", { name: "Ficha de " + name })).toBeInTheDocument();
   });
 
   it("A quién visitar lista los 76 no clientes y filtra por celular", async () => {
@@ -44,7 +58,7 @@ describe("página de la demo", () => {
   it("las pestañas se recorren con las flechas del teclado", async () => {
     const user = userEvent.setup();
     render(<DemoPage />);
-    screen.getByRole("tab", { name: "Territorio" }).focus();
+    screen.getByRole("tab", { name: "Mapa" }).focus();
     await user.keyboard("{ArrowRight}");
     expect(screen.getByRole("tab", { name: "A quién visitar" })).toHaveAttribute("aria-selected", "true");
   });
