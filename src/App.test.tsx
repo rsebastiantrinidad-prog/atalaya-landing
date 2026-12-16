@@ -3,11 +3,13 @@ import userEvent from "@testing-library/user-event";
 import { App } from "./App";
 
 describe("landing", () => {
-  it("explica qué hace Atalaya para proveedores y distribuidoras", () => {
+  it("aclara desde la portada que cada empresa elige su rubro", () => {
     render(<App />);
     expect(screen.getByRole("heading", { level: 1, name: "Cada comercio de tu zona, a la vista" })).toBeInTheDocument();
     expect(screen.getByText(/Atalaya te muestra en un mapa/)).toBeInTheDocument();
-    expect(screen.getByText("Para distribuidoras y proveedores")).toBeInTheDocument();
+    expect(screen.getByText("Para quienes venden a otros negocios")).toBeInTheDocument();
+    expect(screen.getByText(/almacenes, restaurantes, talleres/)).toBeInTheDocument();
+    expect(screen.getByText(/15 comercios de distintos rubros/)).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: "Cómo funciona" })[0]).toHaveAttribute("href", "#como-funciona");
     expect(screen.getAllByRole("link", { name: "Ver demo" })[0]).toHaveAttribute("href", "demo/");
   });
@@ -26,14 +28,14 @@ describe("landing", () => {
     render(<App />);
     const story = screen.getByRole("region", { name: /¿Cuántos comercios/ });
     expect(within(story).getAllByRole("heading", { level: 3 }).map(h => h.textContent)).toEqual([
-      "Los pedidos de siempre", "A dos cuadras de un cliente", "El primer mensaje", "Que un día también reconozcas ese nombre.",
+      "Los pedidos de siempre", "A dos cuadras de un cliente", "El primer mensaje", "Que un día te llamen a vos primero.",
     ]);
     expect(story.querySelectorAll(".story-inline [data-scene]")).toHaveLength(3);
   });
 
   it("aclara que las cifras son un ejemplo", () => {
     render(<App />);
-    expect(screen.getByText(/De las 121 ferreterías del ejemplo, 45/)).toBeInTheDocument();
+    expect(screen.getByText(/De los 121 negocios del ejemplo, 45/)).toBeInTheDocument();
     expect(screen.getByText("76 posibles clientes")).toBeInTheDocument();
     expect(screen.getByText(/Ejemplo ilustrativo con datos inventados/)).toBeInTheDocument();
   });
@@ -47,10 +49,12 @@ describe("landing", () => {
   it("muestra los comercios de ejemplo sobre Google Maps y permite elegirlos", async () => {
     const user = userEvent.setup();
     render(<App />);
-    const map = screen.getByRole("group", { name: /Ferreterías de ejemplo/ });
+    const map = screen.getByRole("group", { name: /Comercios de ejemplo/ });
     expect(within(map).getByTitle(/Google Maps/).getAttribute("src")).toContain("www.google.com/maps");
     const pins = within(map).getAllByRole("button");
     expect(pins).toHaveLength(15);
+    expect(within(map).getByRole("button", { name: /^Cafetería /, pressed: true })).toBeInTheDocument();
+    expect(new Set(pins.map(pin => pin.title.split(" ")[0])).size).toBeGreaterThanOrEqual(6);
     await user.click(pins[0]);
     expect(screen.getByText(pins[0].title)).toBeInTheDocument();
   });

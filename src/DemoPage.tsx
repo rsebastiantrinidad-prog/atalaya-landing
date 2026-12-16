@@ -13,9 +13,12 @@ export function DemoPage() {
       <main id="contenido">
         <section className="demo-intro" aria-labelledby="demo-page-title">
           <div className="wrap">
-            <a className="back-link" href={L.home}><span aria-hidden="true">←</span> Volver a la portada</a>
+            <div className="demo-meta">
+              <a className="back-link" href={L.home}><span aria-hidden="true">←</span> Volver a la portada</a>
+              <span>Córdoba · Datos inventados</span>
+            </div>
             <h1 id="demo-page-title">Demo de Atalaya</h1>
-            <p className="lead">Tocá una ferretería para ver si ya te compra y cómo contactarla.</p>
+            <p className="lead">Explorá 121 comercios de distintos rubros. Tocá un negocio para ver si ya te compra y cómo contactarlo.</p>
           </div>
         </section>
         <Demo />

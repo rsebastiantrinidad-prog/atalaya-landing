@@ -12,21 +12,25 @@ describe("página de la demo", () => {
     expect(screen.getByText("nuevos en Google Maps desde el último relevamiento")).toBeInTheDocument();
   });
 
-  it("permite elegir cualquiera de las 121 ferreterías y ver su ficha", async () => {
+  it("permite elegir cualquiera de los 121 comercios y ver su ficha", async () => {
     const user = userEvent.setup();
     render(<DemoPage />);
-    const picker = screen.getByRole("combobox", { name: /Elegí una ferretería/ });
+    const picker = screen.getByRole("combobox", { name: /Elegí un comercio/ });
     expect(within(picker).getAllByRole("option")).toHaveLength(DIC.length + 1);
+    expect(new Set(DIC.map(d => d.name)).size).toBe(DIC.length);
+    for (const rubro of ["Hotel", "Taller", "Cafetería", "Farmacia", "Panadería"]) {
+      expect(DIC.some(d => d.name.startsWith(rubro + " "))).toBe(true);
+    }
     await user.selectOptions(picker, String(DIC[0].id));
     expect(await screen.findByRole("article", { name: "Ficha de " + DIC[0].name })).toBeInTheDocument();
     expect(screen.getByTitle(/Google Maps · Centro/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /por WhatsApp/ })).toHaveAttribute("href", expect.stringMatching(/^https:\/\/wa.me\/5493513294903\?/));
   });
 
-  it("permite abrir un grupo y elegir una ferretería del mapa", async () => {
+  it("permite abrir un grupo y elegir un comercio del mapa", async () => {
     const user = userEvent.setup();
     const { container } = render(<DemoPage />);
-    await user.click(screen.getAllByRole("button", { name: /ferreterías juntas/ })[0]);
+    await user.click(screen.getAllByRole("button", { name: /comercios juntos/ })[0]);
     const shop = container.querySelectorAll(".map-group button")[1];
     const name = shop.textContent;
     await user.click(shop);

@@ -8,10 +8,10 @@ export function Story() {
     <div className="story wrap">
       <section id="inicio" className="intro" aria-labelledby="hero-title">
         <div>
-          <span className="eyebrow">Para distribuidoras y proveedores</span>
+          <span className="eyebrow">Para quienes venden a otros negocios</span>
           <h1 id="hero-title">Cada comercio de tu zona, a la vista</h1>
           <p className="lead">Atalaya te muestra en un mapa a qué negocios ya les vendés y cuáles podrían ser tus próximos clientes.</p>
-          <p className="lead">Compara tu lista de clientes con los comercios que figuran en Google Maps y te ayuda a elegir a quién llamar primero.</p>
+          <p className="lead">Vos elegís a quién querés venderle. Pueden ser almacenes, restaurantes, talleres o negocios de cualquier otro rubro.</p>
           <div className="ctas">
             <a className="btn btn--primary" href={L.how}>Cómo funciona</a>
             <a className="btn btn--secondary" href={L.demo}>Ver demo</a>
@@ -25,11 +25,11 @@ export function Story() {
         <ol className="steps">
           <li>
             <h3>Elegí dónde vender</h3>
-            <p>Contanos dónde vendés, a qué negocios querés llegar y quiénes ya te compran.</p>
+            <p>Elegí tu zona y los tipos de negocio que te interesan. Compartí tu lista de clientes.</p>
           </li>
           <li>
             <h3>Encontrá posibles clientes</h3>
-            <p>Atalaya compara tu lista con Google Maps y señala los comercios que todavía no te compran.</p>
+            <p>Atalaya compara tu lista con los negocios que figuran en Google Maps y señala cuáles todavía no te compran.</p>
           </li>
           <li>
             <h3>Decidí a quién llamar</h3>
@@ -40,12 +40,13 @@ export function Story() {
 
       <section className="story-end" id="empezar" aria-labelledby="close-title">
         <h2 id="close-title">¿Cuántos comercios de tu zona todavía no te compran?</h2>
-        <p className="small">Ejemplo ilustrativo con datos inventados. Los resultados dependen de tu lista y de los comercios que figuran en Google Maps.</p>
+        <p className="story-invitation">Imaginá que distribuís productos de limpieza en Córdoba.</p>
         <ShopStory />
         <div className="close-box">
           <div>
-            <h3>Que un día también reconozcas ese nombre.</h3>
-            <p>El lunes siguiente, junto a los pedidos de siempre, tenés una conversación para retomar. Esa ferretería podría ser la próxima en contar con vos.</p>
+            <h3>Que un día te llamen a vos primero.</h3>
+            <p>El lunes siguiente, junto a los pedidos de siempre, tenés una conversación para retomar. Imaginá que, en unos meses, también preparás ese pedido de memoria.</p>
+            <p className="story-invite">¿A qué negocios te gustaría llegar en tu zona?</p>
             <div className="ctas">
               <a className="btn btn--primary" href={L.contact}>Pedí más información por WhatsApp</a>
               <a className="btn btn--secondary" href={L.demo}>Ver la demo</a>

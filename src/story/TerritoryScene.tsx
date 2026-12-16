@@ -7,14 +7,14 @@ export function TerritoryScene() {
   const shop = BY_ID[selected];
   return (
     <figure className="territory-fig">
-      <PlanMap mode="example" sel={selected} onPick={select} label="Ferreterías de ejemplo en Córdoba" />
+      <PlanMap mode="example" sel={selected} onPick={select} label="Comercios de ejemplo en Córdoba" />
       <figcaption>
         <div className="map-counts">
           <span><i className="dot dot--client" />Ya te compra</span>
           <span><i className="dot dot--opp" />Todavía no te compra</span>
         </div>
         <p aria-live="polite"><strong>{shop.name}</strong> · {shop.st === "no" ? "Posible cliente" : "Cliente"}</p>
-        <p className="small">Tocá un punto para ver la ferretería. Vista fija de Córdoba con datos inventados. Mostramos 15 comercios de ejemplo.</p>
+        <p className="small">Tocá un punto para ver el negocio. Vista fija de Córdoba con 15 comercios de distintos rubros. Datos inventados.</p>
       </figcaption>
     </figure>
   );

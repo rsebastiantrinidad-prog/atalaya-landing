@@ -8,18 +8,18 @@ const clients = DIC.length - NO_CLIENTES.length;
 const scenes = [
   {
     title: "Los pedidos de siempre",
-    copy: "Es lunes. Preparás los pedidos y reconocés cada nombre de la lista. Te llevó años ganarte esa confianza. Ahora querés llegar a más ferreterías de Córdoba.",
+    copy: "Es lunes. Preparás casi de memoria los pedidos del hotel, la panadería y la veterinaria. ¿Te acordás de la alegría que te dio el primer pedido de cada uno?",
     label: "Ya son clientes",
   },
   {
     title: "A dos cuadras de un cliente",
-    copy: "Mirás tu zona con Atalaya. A dos cuadras de donde entregás herramientas cada lunes, descubrís una ferretería que nunca te hizo un pedido.",
+    copy: "Querés que más negocios cuenten con vos. En Atalaya descubrís que a dos cuadras del hotel hay una cafetería y una farmacia que todavía no te compran.",
     label: "Todavía no te compran",
   },
   {
     title: "El primer mensaje",
-    copy: "Hoy solo podés contactar a un negocio. En Atalaya encontrás el celular de esa ferretería. Le escribís para preguntarle qué herramientas le cuesta conseguir. Anotás cuándo volver a escribirle.",
-    label: "Una ferretería para contactar",
+    copy: "Hoy tenés un rato entre entregas. Elegís la cafetería, buscás su celular en Atalaya y le preguntás qué productos de limpieza le cuesta conseguir.",
+    label: "Un negocio para contactar",
   },
 ];
 
@@ -69,7 +69,10 @@ export function ShopStory() {
           <h3>{scene.title}</h3>
           <p>{scene.copy}</p>
           {index === 1 && (
-            <p className="story-count">De las {DIC.length} ferreterías del ejemplo, {clients} ya son clientes. <strong>{NO_CLIENTES.length} posibles clientes</strong></p>
+            <>
+              <p className="story-count">De los {DIC.length} negocios del ejemplo, {clients} ya son clientes. <strong>{NO_CLIENTES.length} posibles clientes</strong></p>
+              <p className="small">Ejemplo ilustrativo con datos inventados. Los resultados dependen de tu lista y de los negocios que figuran en Google Maps.</p>
+            </>
           )}
           <div className="story-inline"><Visual stage={index} inline /></div>
         </div>

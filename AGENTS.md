@@ -7,7 +7,7 @@ Si una regla cambia, se cambia **acá** y en el mismo commit que el código.
 
 - Solo la **landing** de Atalaya (antes "Radar de Leads"): Vite + React 19 + TypeScript + Motion. Dos páginas:
   - `/` (`index.html`, `src/App.tsx`): la landing narrativa;
-  - `/demo/` (`demo/index.html`, `src/DemoPage.tsx`): el mapa de ferreterías y la demo de 5 pestañas.
+  - `/demo/` (`demo/index.html`, `src/DemoPage.tsx`): el mapa de comercios de distintos rubros y la demo de 5 pestañas.
 - No va acá código del producto (LocalProspectRadar) ni de la demo con Leaflet (demo-RadarLeadProspect). Son repos separados.
 - La landing se publica sola en GitHub Pages con cada push a `main`. **`main` siempre tiene que pasar tests y build.**
 

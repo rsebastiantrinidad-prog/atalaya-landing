@@ -21,7 +21,9 @@
 .steps p, .trust p:last-child { margin: 0; }
 .story-end { padding-block: clamp(40px, 5vw, 72px); }
 #close-title { max-width: 28ch; font-size: clamp(1.9rem, 3.6vw, 3.25rem); margin: 0 auto 16px; text-align: center; }
-.story-end > .small { max-width: 68ch; margin: 0 auto 16px; text-align: center; }
+.story-invitation { margin: 0 auto 16px; text-align: center; color: var(--ink-muted); font-size: 1.18rem; }
+.story-part .small { margin-top: 12px; font-size: .92rem; }
+.close-box > div:first-child .story-invite { margin-top: 16px; font-weight: 600; color: var(--client); }
 .shop-story { display: grid; grid-template-columns: 2fr 3fr; column-gap: 4vw; }
 .art-definitions { position: absolute; }
 .story-part { grid-column: 1; align-self: center; padding-block: clamp(36px, 5vw, 72px); }
@@ -64,5 +66,5 @@
   .steps li::before { position: absolute; left: 0; top: 0; }
   .steps li:not(:last-child)::after { top: 42px; bottom: -14px; left: 19px; right: auto; border: none; border-left: 2px dotted var(--inactive); }
   .ctas .btn { flex: 1 1 auto; padding-inline: 14px; }
-  .story-end > .small, #close-title { text-align: left; }
+  .story-invitation, #close-title { text-align: left; }
 }
