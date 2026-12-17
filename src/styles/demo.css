@@ -8,6 +8,10 @@
 .tab-ind { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--client); }
 .pane { padding: 24px 0 0; outline: none; }
 .pane:focus-visible { box-shadow: inset 0 0 0 3px var(--ink); }
+/* Pestañas con mapa que quedan montadas: aparecen con el mismo fundido corto que las demás. */
+.pane--fija:not([hidden]) { animation: pane-in 200ms var(--ease-out); }
+@keyframes pane-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pane--fija:not([hidden]) { animation: none; } }
 
 .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--border); }
 .kpi { display: flex; gap: 16px; align-items: center; }

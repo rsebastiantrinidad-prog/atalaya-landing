@@ -8,6 +8,10 @@ import { Ficha } from "./Ficha";
 import { PlanMap, type PlanMode } from "./PlanMap";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+// Las pestañas con mapa de Google quedan montadas (ocultas) después de la primera visita:
+// así el mapa no se vuelve a cargar cada vez que se cambia de pestaña.
+const CON_MAPA: Tab[] = ["terr", "ab"];
+
 const TABS: [Tab, string][] = [["terr", "Mapa"], ["visit", "A quién visitar"], ["ab", "Cambios en Google Maps"], ["seg", "Seguimiento"], ["rubro", "Opiniones de clientes"]];
 
 function VendSelect({ id, value, onChange }: { id: string; value: number; onChange: (v: number) => void }) {
@@ -242,6 +246,8 @@ function Rubro() {
 export function Demo() {
   const { tab, setTab } = useDemo();
   const [vend, setVend] = useState(-1);
+  const [vistas, setVistas] = useState<Tab[]>(() => [tab]);
+  useEffect(() => { setVistas((v) => v.includes(tab) ? v : [...v, tab]); }, [tab]);
   const tabsRef = useRef<HTMLDivElement>(null);
 
   // flechas izquierda/derecha entre pestañas (patrón de pestañas de WAI-ARIA)
@@ -272,15 +278,20 @@ export function Demo() {
               </button>
             ))}
           </div>
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div key={tab} className="pane" id={`p-${tab}`} role="tabpanel" aria-labelledby={`tab-${tab}`} tabIndex={0}
-              initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.2, ease: EASE }}>
-              {tab === "terr" && <Territorio vend={vend} setVend={setVend} />}
-              {tab === "visit" && <Visitar vend={vend} setVend={setVend} />}
-              {tab === "ab" && <AltasBajas />}
-              {tab === "seg" && <Seguimiento />}
-              {tab === "rubro" && <Rubro />}
-            </motion.div>
+          {CON_MAPA.filter((k) => vistas.includes(k) || k === tab).map((k) => (
+            <div key={k} className="pane pane--fija" id={`p-${k}`} role="tabpanel" aria-labelledby={`tab-${k}`} tabIndex={0} hidden={tab !== k}>
+              {k === "terr" ? <Territorio vend={vend} setVend={setVend} /> : <AltasBajas />}
+            </div>
+          ))}
+          <AnimatePresence initial={false}>
+            {!CON_MAPA.includes(tab) && (
+              <motion.div key={tab} className="pane" id={`p-${tab}`} role="tabpanel" aria-labelledby={`tab-${tab}`} tabIndex={0}
+                initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2, ease: EASE }}>
+                {tab === "visit" && <Visitar vend={vend} setVend={setVend} />}
+                {tab === "seg" && <Seguimiento />}
+                {tab === "rubro" && <Rubro />}
+              </motion.div>
+            )}
           </AnimatePresence>
         </div>
       </div>

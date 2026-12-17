@@ -27,6 +27,17 @@ describe("página de la demo", () => {
     expect(screen.getByRole("link", { name: /por WhatsApp/ })).toHaveAttribute("href", expect.stringMatching(/^https:\/\/wa.me\/5493513294903\?/));
   });
 
+  it("no vuelve a cargar el mapa de Google al cambiar de pestaña", async () => {
+    const user = userEvent.setup();
+    render(<DemoPage />);
+    const mapa = screen.getByTitle(/Google Maps · Centro/);
+    await user.click(screen.getByRole("tab", { name: "A quién visitar" }));
+    expect(mapa).not.toBeVisible();
+    await user.click(screen.getByRole("tab", { name: "Mapa" }));
+    expect(screen.getByTitle(/Google Maps · Centro/)).toBe(mapa);
+    expect(mapa).toBeVisible();
+  });
+
   it("permite abrir un grupo y elegir un comercio del mapa", async () => {
     const user = userEvent.setup();
     const { container } = render(<DemoPage />);
