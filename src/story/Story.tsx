@@ -1,3 +1,4 @@
+import { Preguntas } from "./Preguntas";
 import { ShopStory } from "./ShopStory";
 import { EXTERNO, links } from "../links";
 import { TerritoryScene } from "./TerritoryScene";
@@ -58,6 +59,8 @@ export function Story() {
           </div>
         </div>
       </section>
+
+      <Preguntas />
     </div>
   );
 }

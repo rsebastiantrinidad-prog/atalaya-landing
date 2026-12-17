@@ -44,8 +44,25 @@
 [data-scene="2"] .focus-shop { opacity: 1; }
 [data-scene="2"] :is(.other-shop, .known-shop) { opacity: .35; }
 .close-box { margin-top: 24px; padding-top: clamp(24px, 4vw, 48px); border-top: 1px solid var(--border); grid-template-columns: 1.55fr 1fr; }
+
+/* ---------- preguntas frecuentes (desplegables nativos, funcionan sin JavaScript) ---------- */
+.faq { padding-block: clamp(32px, 4vw, 60px) clamp(40px, 5vw, 72px); border-top: 1px solid var(--border); }
+.faq-list { max-width: 760px; margin-top: 24px; border-top: 1px solid var(--border); }
+.faq details { border-bottom: 1px solid var(--border); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 16px 0;
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(1.06rem, 1.4vw, 1.2rem); letter-spacing: -0.01em; color: var(--ink);
+  cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--client-soft); color: var(--client); font-size: 1.3rem; line-height: 1; transition: transform var(--t-fast) var(--ease-out); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq summary:hover { color: var(--ink-strong); }
+.faq details p { margin: 0 0 12px; max-width: 62ch; color: var(--ink-muted); }
+.faq details p:last-child { margin-bottom: 20px; }
+
 @media (prefers-reduced-motion: reduce) {
   .neighborhood g, .focus-shop { transition: none; }
+  .faq summary::after { transition: none; }
 }
 @media (max-width: 900px) {
   .intro, .close-box { grid-template-columns: 1fr; }

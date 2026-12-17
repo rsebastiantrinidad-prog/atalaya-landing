@@ -50,10 +50,24 @@ describe("landing", () => {
     expect(screen.getByText(/Ejemplo ilustrativo con datos inventados/)).toBeInTheDocument();
   });
 
+  it("responde las preguntas frecuentes en desplegables, después de la historia", () => {
+    const { container } = render(<App />);
+    const faq = screen.getByRole("region", { name: "Preguntas frecuentes" });
+    expect([...faq.querySelectorAll("details summary")].map(s => s.textContent)).toEqual([
+      "¿Es para proveedores?", "¿En qué se diferencia de buscar en Google Maps?", "¿Atalaya sabe si un comercio abrió o cerró?",
+    ]);
+    expect(within(faq).getByText(/apareció en Google Maps o si ya no figura/)).toBeInTheDocument();
+    const story = container.querySelector("#empezar")!;
+    expect(story.compareDocumentPosition(faq) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it("usa lenguaje cotidiano y mantiene la demo aparte", () => {
     const { container } = render(<App />);
     expect(screen.queryByRole("tab")).toBeNull();
-    expect(container.textContent).not.toMatch(/mercado|cartera|abrió|cerró|ya no aparece|Radar de Leads|Driven By People/i);
+    // La única excepción es la pregunta frecuente que aclara justamente que Atalaya no sabe si un comercio abrió o cerró.
+    const copia = container.cloneNode(true) as HTMLElement;
+    copia.querySelectorAll(".faq summary").forEach(s => s.remove());
+    expect(copia.textContent).not.toMatch(/mercado|cartera|abrió|cerró|ya no aparece|Radar de Leads|Driven By People/i);
   });
 
   it("muestra los comercios de ejemplo sobre Google Maps y permite elegirlos", async () => {
