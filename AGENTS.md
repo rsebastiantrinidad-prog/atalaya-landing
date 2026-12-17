@@ -64,7 +64,11 @@ npm run build
 - "En desarrollo" queda separado de lo que ya existe.
 - Menú: "Cómo funciona", "Ver demo" y el botón "Conocer mi zona".
 - CTA principal del cierre y la demo: "Pedí más información por WhatsApp". Secundario: "Ver la demo". En la portada: "Cómo funciona" y "Ver demo".
-  - El enlace de WhatsApp se define solo en `src/links.ts`.
+  - El enlace de WhatsApp se define solo en `src/links.ts` (`whatsapp(texto)`), y siempre abre en otra pestaña (`EXTERNO`).
+- **Chat flotante** (`src/sections/ChatFlotante.tsx`, en las dos páginas): botón chico abajo a la derecha que sigue el scroll.
+  - Es la única excepción a "la torre no habla": firma "Atalaya", sin nombre de persona, y solo pregunta y deriva a WhatsApp. No simula respuestas ni promete tiempos.
+  - Saluda una vez por visita (8 s), se cierra con Escape y sin JavaScript es un enlace a WhatsApp.
+  - Lo que escribe la persona va tal cual como mensaje de WhatsApp; no se guarda ni se manda a ningún otro lado.
 - Confianza: "Para empezar, no tenés que instalar nada." y "Usamos tu lista de clientes solo con tu autorización y para el análisis acordado."
 
 ## Datos de la demo

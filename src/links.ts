@@ -3,7 +3,15 @@
 
 export type Page = "home" | "demo";
 
-const CONTACT = "https://wa.me/5493513294903?text=" + encodeURIComponent("Hola, quiero más información sobre Atalaya para mi zona.");
+const WHATSAPP = "https://wa.me/5493513294903";
+const MENSAJE = "Hola, quiero más información sobre Atalaya para mi zona.";
+
+/** Enlace a WhatsApp con el mensaje ya escrito (el del chat flotante o el de siempre). */
+export function whatsapp(texto = MENSAJE) {
+  return `${WHATSAPP}?text=${encodeURIComponent(texto.trim() || MENSAJE)}`;
+}
+
+const CONTACT = whatsapp();
 
 // WhatsApp se abre en otra pestaña: así la landing sigue abierta al volver.
 export const EXTERNO = { target: "_blank", rel: "noopener noreferrer" } as const;

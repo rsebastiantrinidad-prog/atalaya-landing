@@ -1,5 +1,6 @@
 import { Demo } from "./demo/Demo";
 import { EXTERNO, links } from "./links";
+import { ChatFlotante } from "./sections/ChatFlotante";
 import { Footer } from "./sections/Footer";
 import { Nav } from "./sections/Nav";
 import { DemoProvider } from "./state";
@@ -25,6 +26,7 @@ export function DemoPage() {
         <div className="wrap demo-contact"><a className="btn btn--primary" href={L.contact} {...EXTERNO}>Pedí más información por WhatsApp</a></div>
       </main>
       <Footer page="demo" />
+      <ChatFlotante />
     </DemoProvider>
   );
 }

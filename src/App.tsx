@@ -1,3 +1,4 @@
+import { ChatFlotante } from "./sections/ChatFlotante";
 import { Footer } from "./sections/Footer";
 import { Nav } from "./sections/Nav";
 import { Story } from "./story/Story";
@@ -12,6 +13,7 @@ export function App() {
         <Story />
       </main>
       <Footer />
+      <ChatFlotante />
     </>
   );
 }
