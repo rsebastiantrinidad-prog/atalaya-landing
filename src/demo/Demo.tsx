@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react"
 
 import { BAJAS, BY_ID, COLS, DIC, NOT_IN_MAP, THEMES, TOP, VEND, WEB, fmt, type Web } from "../data/demo";
 import { useDemo, type Tab } from "../state";
-import { Badge, Icon, Reveal } from "../ui";
+import { Badge, Icon } from "../ui";
 import { Ficha } from "./Ficha";
 import { PlanMap, type PlanMode } from "./PlanMap";
 
@@ -48,25 +48,25 @@ function Territorio({ vend, setVend }: { vend: number; setVend: (v: number) => v
           </div>
         ))}
       </div>
-      <div className="split">
+      <div className="split split--map">
         <div>
           <div className="ctrl">
             <div className="seg" role="group" aria-label="Qué mostrar en el mapa">
-              {([["cartera", "Tus clientes"], ["web", "Sitio web"]] as const).map(([k, l]) => (
-                <button key={k} type="button" className="chip" aria-pressed={mode === k} onClick={() => setMode(k)}>{l}</button>
+              {([["cartera", "Quién te compra"], ["web", "Sitio web"]] as const).map(([k, l]) => (
+                <button key={k} type="button" className="view-mode" aria-pressed={mode === k} onClick={() => setMode(k)}>{l}</button>
               ))}
             </div>
             <VendSelect id="vend-terr" value={vend} onChange={setVend} />
           </div>
           <div className="planbox">
-            <PlanMap mode={mode} vend={vend} sel={sel} onPick={pick} label="Mapa de ferreterías de Córdoba con datos inventados" />
+            <PlanMap mode={mode} vend={vend} sel={sel} onPick={pick} label="Mapa de comercios de Córdoba con datos inventados" />
           </div>
           <div className="keys">
             {mode === "web"
               ? (Object.entries(WEB) as [Web, { l: string; c: string }][]).map(([k, w]) => <span key={k}><i className="dot" style={{ background: w.c }} />{w.l} ({sub.filter((d) => d.web === k).length})</span>)
               : <><span><i className="dot dot--client" />Cliente</span><span><i className="dot dot--opp" />No te compra</span><span><i className="dot dot--muted" />Sin compras hace más de 60 días</span><span><i className="dot dot--new" />Nuevo en Google Maps</span></>}
           </div>
-          <p className="small plan-note">Vista fija de Google Maps con ubicaciones inventadas. Si hay varios puntos juntos, tocalos para elegir una ferretería.</p>
+          <p className="small plan-note">Vista fija de Google Maps con ubicaciones inventadas. Si hay varios puntos juntos, tocalos para elegir un comercio.</p>
           <div className="cover">
             <p><b>45 de tus 50 clientes</b> figuran en Google Maps.{" "}
               <button type="button" className="linkbtn" aria-expanded={open} onClick={() => setOpen((v) => !v)}>{open ? "Ocultar" : "Ver los otros 5"}</button>
@@ -81,7 +81,7 @@ function Territorio({ vend, setVend }: { vend: number; setVend: (v: number) => v
             </AnimatePresence>
           </div>
         </div>
-        <div id="map-detail"><Ficha /></div>
+        <div id="map-detail"><span className="eyebrow">Comercio seleccionado</span><Ficha /></div>
       </div>
     </>
   );
@@ -152,7 +152,7 @@ function AltasBajas() {
   };
   return (
     <>
-      <p>Comparamos qué ferreterías figuraban en Google Maps el 14 de noviembre y el 14 de diciembre.</p>
+      <p>Comparamos qué negocios figuraban en Google Maps el 14 de noviembre y el 14 de diciembre.</p>
       <div className="split split--ab">
         <div className="ab">
           <div className="ab-group">
@@ -218,7 +218,7 @@ function Seguimiento() {
 function Rubro() {
   return (
     <>
-      <h3>¿De qué se quejan los clientes de las ferreterías?</h3>
+      <h3>¿De qué se quejan los clientes de estos negocios?</h3>
       <p className="small">Agrupamos los comentarios por tema para que sepas qué problemas se repiten. Ejemplo con datos inventados.</p>
       <div className="split split--rubro">
         <div>
@@ -230,9 +230,9 @@ function Rubro() {
             </div>
           ))}
         </div>
-        <div className="ficha card">
+        <div className="ficha">
           <h3>Cómo lo usa tu vendedor</h3>
-          <p>Si muchos clientes dicen que no encuentran lo que buscan, preguntale a la ferretería qué productos le faltan y contale cuándo podrías entregarlos.</p>
+          <p>Si muchos clientes dicen que no encuentran lo que buscan, preguntale al negocio qué productos le faltan y contale cuándo podrías entregarlos.</p>
         </div>
       </div>
     </>
@@ -261,13 +261,13 @@ export function Demo() {
   return (
     <section className="band demo-band" id="demo" aria-labelledby="demo-title">
       <div className="wrap">
-        <h2 className="sr-only" id="demo-title">Explorá las ferreterías de Córdoba</h2>
-        <Reveal className="app card">
-          <div className="demobar">Córdoba · Comercios, ubicaciones y teléfonos inventados</div>
+        <h2 className="sr-only" id="demo-title">Explorá los comercios de Córdoba</h2>
+        <div className="app">
           <div className="tabs" role="tablist" aria-label="Secciones de la demo" ref={tabsRef} onKeyDown={onKey}>
             {TABS.map(([k, l]) => (
               <button key={k} type="button" role="tab" id={`tab-${k}`} aria-controls={`p-${k}`} aria-selected={tab === k} tabIndex={tab === k ? 0 : -1} onClick={() => setTab(k)} className="tab">
-                {l}
+                {k === "ab" ? <>Cambios<span className="tab-extra"> en Google Maps</span></>
+                  : k === "rubro" ? <>Opiniones<span className="tab-extra"> de clientes</span></> : l}
                 {tab === k && <motion.span className="tab-ind" layoutId="tab-ind" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
               </button>
             ))}
@@ -282,7 +282,7 @@ export function Demo() {
               {tab === "rubro" && <Rubro />}
             </motion.div>
           </AnimatePresence>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

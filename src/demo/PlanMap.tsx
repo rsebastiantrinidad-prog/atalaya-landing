@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { BAJAS, DIC, WEB, type Comercio } from "../data/demo";
+import { BAJAS, DIC, TOP, WEB, type Comercio } from "../data/demo";
 import "../styles/map.css";
 
 export type PlanMode = "cartera" | "web" | "altas" | "example";
@@ -40,7 +40,13 @@ function marker(d: Comercio, mode: PlanMode) {
     style={{ backgroundColor: kind === "web" ? WEB[d.web].c : undefined }}>{d.baja ? "×" : null}</i>;
 }
 
-const sample = [...DIC.filter(d => d.st === "cli").slice(0, 6), ...DIC.filter(d => d.st === "no").slice(0, 9)];
+// La portada y la ficha inicial de la demo destacan el mismo posible cliente.
+export const firstSample = TOP[0];
+const sample = [
+  ...DIC.filter(d => d.st === "cli").slice(0, 6),
+  firstSample,
+  ...DIC.filter(d => d.st === "no" && d.id !== firstSample.id).slice(0, 8),
+];
 const changes = [...DIC.filter(d => d.alta), ...BAJAS];
 
 export function PlanMap({ mode, vend = -1, sel, onPick, label }: Props) {
@@ -75,7 +81,7 @@ export function PlanMap({ mode, vend = -1, sel, onPick, label }: Props) {
             const d = items[0];
             const multiple = items.length > 1;
             const active = items.some(item => item.id === sel);
-            const title = multiple ? "Ver " + items.length + " ferreterías juntas" : d.name;
+            const title = multiple ? "Ver " + items.length + " comercios juntos" : d.name;
             return (
               <button key={row + "-" + col} type="button" className="map-marker"
                 aria-label={title} title={title} aria-pressed={active}
@@ -97,7 +103,7 @@ export function PlanMap({ mode, vend = -1, sel, onPick, label }: Props) {
         )}
       </div>
       {!example && (
-        <label className="map-picker">Elegí una ferretería para ver su ficha
+        <label className="map-picker">Elegí un comercio para ver su ficha
           <select value={visible.some(d => d.id === sel) ? sel : ""} onChange={e => pick(+e.target.value)}>
             <option disabled value="">Seleccioná un comercio</option>
             {visible.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
@@ -107,5 +113,3 @@ export function PlanMap({ mode, vend = -1, sel, onPick, label }: Props) {
     </div>
   );
 }
-
-export const firstSample = sample[6];

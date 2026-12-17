@@ -1,4 +1,4 @@
-// Datos inventados de la demo: Distribuidora Ferromax y las ferreterías de su zona.
+// Datos inventados de una distribuidora y los comercios de su zona.
 // Es el mismo generador de la landing original (misma semilla y mismo orden de sorteos), así que los números
 // no cambian: 121 comercios en diciembre, 45 clientes, 76 que no compran, 6 sin compras hace más de 60 días,
 // 3 nuevos en Google Maps y 2 que ya no figuran.
@@ -120,7 +120,18 @@ function generar() {
   return { all, dic, bajas, noCli, top, notInMap, board };
 }
 
+// Los nombres originales intervienen en los sorteos. Aplicamos los nombres visibles
+// al terminar, sin alterar la semilla, las listas originales ni el orden de los comercios.
 const D = generar();
+const rubros = ["Almacén", "Ferretería", "Hotel", "Farmacia", "Panadería", "Restaurante", "Veterinaria", "Librería", "Taller", "Peluquería", "Cafetería"];
+const nombres = ["Los Aromos", "Del Parque", "El Molino", "Las Palmas", "San Martín", "La Esquina", "El Puente", "Buen Aire", "Los Tilos", "Del Centro", "La Plaza", "Las Acacias", "Nueva Córdoba"];
+function nombreComercial(id: number) {
+  return rubros[id % rubros.length] + " " + nombres[id % nombres.length];
+}
+
+for (const comercio of D.all) comercio.name = nombreComercial(comercio.id);
+D.notInMap = D.notInMap.map((_, i) => i === 0 ? D.bajas[0].name : nombreComercial(D.all.length + i - 1));
+
 export const ALL = D.all;
 export const DIC = D.dic;
 export const BAJAS = D.bajas;
@@ -148,7 +159,7 @@ export function motivos(d: Comercio): string[] {
 
 export function mensaje(d: Comercio): string {
   const v = VEND[d.vend];
-  return `Hola, ¿qué tal? Soy ${v.n}, de Distribuidora Ferromax. Vi que sus clientes destacan ${d.elogio} en las reseñas, y eso es justo lo que cuidamos con nuestras entregas. ¿Les puedo pasar a dejar la lista de precios esta semana?`;
+  return `Hola, ¿qué tal? Soy ${v.n}, de Distribuidora del Centro. Vi que sus clientes destacan ${d.elogio} en las reseñas, y eso es justo lo que cuidamos con nuestras entregas. ¿Les puedo pasar a dejar la lista de precios esta semana?`;
 }
 
 export const ESTADO_LABEL: Record<Estado, string> = { cli: "Te compra", in: "Sin compras hace más de 60 días", no: "Todavía no te compra" };
