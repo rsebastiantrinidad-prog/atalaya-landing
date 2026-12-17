@@ -51,7 +51,7 @@ npm run dev
 ## Publicación
 
 Cada push a `main` corre tests y build en GitHub Actions y publica en GitHub Pages:
-https://rsebastiantrinidad-prog.github.io/landing_local_radar_lead/ (la demo, en `demo/`)
+https://rsebastiantrinidad-prog.github.io/atalaya-landing/ (la demo, en `demo/`)
 
 ## Si trabajás con agentes (Codex, Claude Code, Copilot)
 
