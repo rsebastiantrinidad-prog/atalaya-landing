@@ -1,7 +1,7 @@
 import { Marca } from "../brand";
 import { EXTERNO, links, type Page } from "../links";
 
-/** Pie mínimo: marca, los mismos tres accesos del menú y el aviso de datos inventados. */
+/** Pie mínimo: marca y los mismos tres accesos del menú. */
 export function Footer({ page = "home" }: { page?: Page }) {
   const L = links(page);
   return (
@@ -17,7 +17,6 @@ export function Footer({ page = "home" }: { page?: Page }) {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Atalaya · Córdoba, Argentina</span>
-          <span>Los ejemplos usan datos inventados.</span>
         </div>
       </div>
     </footer>

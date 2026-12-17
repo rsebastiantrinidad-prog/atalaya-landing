@@ -27,7 +27,7 @@ npm run build
 - Es una marca independiente: no depende de otra empresa ni de un canal de venta.
 - Evitar términos de vigilancia ("radar", "vigilar", "controlar", "rastrear", "espiar"). Atalaya observa para comprender, no para controlar.
 - Logo en `src/brand.tsx`:
-  - `Isotipo` (torre sobre manzana con comercio ámbar) y `Marca` (isotipo + "Atalaya") van en el menú y el pie;
+  - `Isotipo` (torre sobre manzana con comercio ámbar) y `Marca` (isotipo + "Atalaya" + descriptor "Inteligencia comercial territorial") van en el menú y el pie;
   - `Microisotipo` es el favicon (`public/favicon.svg`, mismo dibujo);
   - la torre es el invariante: no deformar, recolorear ni agregarle almenas, ojos o miras.
 - La paleta de marca ya son los tokens de `base.css`.
@@ -60,7 +60,7 @@ npm run build
 - **Clases de comercio:** "Visitar primero", "Vale la visita", "Fácil de contactar, compra chica", "Más adelante".
 - **Columnas del tablero:** Por contactar, Contactado, Interesado, Visita agendada, Propuesta enviada, Cliente nuevo.
 - **Filtro:** "Solo con celular".
-- Todo lo ilustrativo dice que usa **datos inventados** (barrio, plano, demo). No inventar métricas ni testimonios ni promesas que el producto no cumple.
+- Todo lo ilustrativo dice que usa **datos inventados** (barrio, plano, demo), junto a cada ejemplo; el pie no lo repite. No inventar métricas ni testimonios ni promesas que el producto no cumple.
 - "En desarrollo" queda separado de lo que ya existe.
 - Menú: "Cómo funciona", "Ver demo" y el botón "Conocer mi zona".
 - CTA principal del cierre y la demo: "Pedí más información por WhatsApp". Secundario: "Ver la demo". En la portada: "Cómo funciona" y "Ver demo".

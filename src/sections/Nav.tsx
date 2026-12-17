@@ -27,7 +27,7 @@ export function Nav({ page = "home" }: { page?: Page }) {
     <header className={`nav${scrolled ? " nav--scrolled" : ""}`}>
       <div className="nav-inner wrap">
         <a className="brand" href={L.home} aria-label="Atalaya, inicio">
-          <Marca size={44} />
+          <Marca size={44} descriptor />
         </a>
         <nav className="nav-links" aria-label="Secciones">
           {items.map(([href, label, cur]) => <a key={label} href={href} aria-current={cur ? "page" : undefined}>{label}</a>)}
